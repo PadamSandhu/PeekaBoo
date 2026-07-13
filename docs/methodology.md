@@ -1,0 +1,144 @@
+# Methodology
+
+This document explains how PeekaBoo enforces fairness, what it measures, and what the known limitations are. Read this before drawing conclusions from results.
+
+## Resource limits — identical for every target
+
+Each server container runs with a hard cap applied in `docker-compose.yml`:
+
+```yaml
+x-limits: &limits
+  cpus: 2
+  mem_limit: 512m
+```
+
+Every service block references this anchor with `<<: *limits`. No target gets more CPU or memory than another. If a container tries to exceed the memory limit, the kernel OOM-kills it — which shows up as a failed run, not a misleading measurement.
+
+## One target at a time
+
+The orchestrator starts one server, runs all scenarios against it, then stops it before starting the next. This ensures:
+
+- The two CPUs are never shared between competing server processes.
+- k6's load does not artificially slow down a concurrent server.
+- Memory numbers are for one server at a time, not the whole compose stack.
+
+## k6 inside the Docker network
+
+k6 runs as a container on the `peekaboo_benchnet` Docker network, addressing each server by its compose service name (e.g., `http://node-fastify:3000`). It does **not** go through the host's port-forward (`localhost:3001`).
+
+Why this matters: host port forwarding on macOS adds a userspace proxy hop. Running k6 inside the network removes that hop and reduces the variance introduced by Docker Desktop's networking layer. All four targets are measured under the same conditions.
+
+## Warmup run before every measurement
+
+For each scenario/target pair, the runner executes two k6 runs:
+
+1. **Warmup** — `settings.warmup` duration (default 15 s, quick mode 3 s). Results are discarded.
+2. **Measured** — `settings.duration` duration (default 30 s, quick mode 5 s). Results are saved.
+
+The warmup phase is particularly important for Spring Boot. The JVM takes several seconds to JIT-compile hot paths, load classes, and reach steady-state throughput. Without a warmup, the first seconds of measurement would reflect startup overhead rather than production-level performance. The warmup phase is intentional — it gives the JVM (and every other target) a chance to reach steady state before numbers are recorded.
+
+## Release builds
+
+Each server is compiled with production optimizations:
+
+| Target | Optimization flags |
+|--------|--------------------|
+| `node-fastify` | `NODE_ENV=production` |
+| `go-gin` | `-ldflags "-s -w"` (strip debug info and symbol table) |
+| `rust-axum` | `--release` + LTO (link-time optimization) via `rust:1.83-alpine` |
+| `java-spring` | `-XX:MaxRAMPercentage=75` (JVM heap cap at 75% of container limit) |
+
+Rust's LTO pass merges codegen units across crates for maximum inlining — this produces significantly better numbers than a plain `--release` build for a server workload.
+
+## What is measured
+
+### Cold start
+
+Time from `docker compose up` to the first successful `GET /health` response, polled in a tight loop. This includes:
+
+- Container start
+- Runtime init (JVM class loading, GC threads, Go runtime, Node.js V8 init)
+- Framework setup (route registration, middleware, connection pools)
+- First successful HTTP response
+
+### Idle memory
+
+A single `docker stats` sample taken after the server is healthy but before any load is applied. This is the baseline RSS with no concurrent requests.
+
+### Under-load memory
+
+`docker stats` is sampled every 1 second throughout the measured k6 run. The maximum observed value (`maxMemMB`) appears in the report. This reflects peak heap usage under concurrent load.
+
+### Throughput (RPS)
+
+k6's `http_reqs` counter divided by the measurement duration. Reported at the configured VU count — see `bench.config.yaml` for per-scenario VU values.
+
+### Latency percentiles
+
+k6 records `http_req_duration` for every request. The report shows `avg`, `med` (p50), `p95`, and `p99`. The `summaryTrendStats` line in each scenario script controls exactly which percentiles are exported.
+
+## Pinned versions
+
+All tool versions are pinned to ensure reproducibility across machines and over time:
+
+| Tool | Version |
+|------|---------|
+| k6 | `grafana/k6:0.54.0` |
+| Node.js | 22 (node:22-alpine) |
+| Go | 1.23 (golang:1.23-alpine) |
+| Rust | 1.83 (rust:1.83-alpine) |
+| Java | 21 (eclipse-temurin:21-jdk-noble) |
+| Gradle | 8.10 (sha256-verified binary) |
+
+## run-meta.json
+
+Every run directory contains a `run-meta.json` recording the conditions under which the run happened:
+
+```json
+{
+  "startedAt": "2024-01-15T10:30:00.000Z",
+  "quick": false,
+  "machine": {
+    "platform": "darwin 24.6.0",
+    "arch": "arm64",
+    "cpus": 12,
+    "cpuModel": "Apple M3 Pro",
+    "totalMemGB": 36
+  },
+  "dockerVersion": "Docker version 27.3.1, build ce12230",
+  "settings": { "warmup": "15s", "duration": "30s" },
+  "note": "On macOS, Docker runs in a VM: absolute numbers are lower than Linux bare metal, but the comparison across languages remains fair."
+}
+```
+
+When sharing results, include this file so readers understand the hardware context.
+
+## Known caveats
+
+### macOS Docker VM
+
+Docker on macOS runs inside a Linux VM (Apple Virtualization Framework or QEMU depending on the Docker Desktop version). The VM adds overhead for:
+
+- CPU context switches crossing the VM boundary
+- Network I/O between the k6 container and the server container
+- Memory accounting
+
+**Absolute numbers will be lower than on Linux bare metal.** On a comparable Linux machine running Docker natively, throughput will be higher and latency lower. However, the relative ranking across frameworks remains valid — all four servers run inside the same VM under the same constraints.
+
+### Laptop thermal throttling
+
+A full benchmark run (`pnpm bench`, no `--quick`) takes roughly 30–45 minutes. Sustained CPU load at 2 vCPUs per container for that duration will cause a laptop to throttle, especially on battery. For results you intend to share:
+
+- Run on mains power.
+- Close other applications (especially browsers, Slack, and anything that does periodic CPU work).
+- Let the machine cool down between runs if you are comparing two configurations.
+
+### k6 container competing for host CPU
+
+k6 itself consumes CPU to generate load and track statistics. It runs as a Docker container on the same host as the server under test. On a machine with few cores, k6's CPU use can starve the server container.
+
+The `compute` scenario runs at 25 VUs instead of 50 to reduce this effect — CPU-bound responses take longer, so fewer concurrent VUs are needed to saturate the server. If you see k6 consuming more CPU than the server in `docker stats`, reduce VUs in `bench.config.yaml`.
+
+### JVM first-run behavior
+
+Even with the warmup phase, the first full benchmark run after a fresh `pnpm build` may show slightly different Spring Boot numbers than subsequent runs because the JVM's profile-guided optimizations accumulate over time. For representative JVM numbers, consider running the benchmark twice and using the second result.
