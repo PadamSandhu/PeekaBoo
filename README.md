@@ -78,7 +78,21 @@ Docker on macOS runs inside a Linux VM. **Absolute numbers will be lower than Li
 
 ## Sample results
 
-<!-- Task 15 will insert a results table and chart images here -->
+These charts are from a **quick-mode run** (3 s warmup, 5 s load) on an Apple M4 Max MacBook with Docker Desktop (Apple Silicon). Absolute numbers reflect the macOS VM overhead — run the full bench yourself for bare-metal figures.
+
+### Requests per second
+
+![RPS by target and scenario](results/sample/report/rps.png)
+
+### Latency p95 (ms)
+
+![p95 latency by target and scenario](results/sample/report/latency-p95.png)
+
+### Cold-start time (ms)
+
+![Cold-start time per target](results/sample/report/startup.png)
+
+> For the full interactive report (p99 latency, memory, sortable table) run `pnpm report results/sample` and open `results/sample/report/report.html`.
 
 ## Going further
 

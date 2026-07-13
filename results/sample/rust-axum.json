@@ -1,0 +1,129 @@
+{
+  "target": "rust-axum",
+  "port": 3003,
+  "coldStartMs": 3,
+  "idleMemMB": 0.73046875,
+  "error": null,
+  "scenarios": {
+    "ping": {
+      "summaryFile": "rust-axum-ping.summary.json",
+      "samples": [
+        {
+          "t": 2023,
+          "memMB": 2.141,
+          "cpuPercent": 173.6
+        },
+        {
+          "t": 3027,
+          "memMB": 2.129,
+          "cpuPercent": 175.39
+        },
+        {
+          "t": 4030,
+          "memMB": 2.137,
+          "cpuPercent": 180.5
+        },
+        {
+          "t": 5032,
+          "memMB": 2.332,
+          "cpuPercent": 184.58
+        },
+        {
+          "t": 6036,
+          "memMB": 4.742,
+          "cpuPercent": 103.54
+        }
+      ]
+    },
+    "serialize": {
+      "summaryFile": "rust-axum-serialize.summary.json",
+      "samples": [
+        {
+          "t": 2024,
+          "memMB": 4.539,
+          "cpuPercent": 188.14
+        },
+        {
+          "t": 3026,
+          "memMB": 4.441,
+          "cpuPercent": 190.01
+        },
+        {
+          "t": 4029,
+          "memMB": 3.844,
+          "cpuPercent": 188.28
+        },
+        {
+          "t": 5030,
+          "memMB": 5.035,
+          "cpuPercent": 187.36
+        },
+        {
+          "t": 6036,
+          "memMB": 7.852,
+          "cpuPercent": 116.54
+        }
+      ]
+    },
+    "parse": {
+      "summaryFile": "rust-axum-parse.summary.json",
+      "samples": [
+        {
+          "t": 2019,
+          "memMB": 7.762,
+          "cpuPercent": 194.27
+        },
+        {
+          "t": 4025,
+          "memMB": 8.023,
+          "cpuPercent": 196.77
+        },
+        {
+          "t": 5029,
+          "memMB": 7.965,
+          "cpuPercent": 192.97
+        },
+        {
+          "t": 5029,
+          "memMB": 7.965,
+          "cpuPercent": 192.97
+        },
+        {
+          "t": 6039,
+          "memMB": 2.258,
+          "cpuPercent": 130.64
+        }
+      ]
+    },
+    "compute": {
+      "summaryFile": "rust-axum-compute.summary.json",
+      "samples": [
+        {
+          "t": 2400,
+          "memMB": 1.707,
+          "cpuPercent": 197.27
+        },
+        {
+          "t": 3402,
+          "memMB": 1.633,
+          "cpuPercent": 197.83
+        },
+        {
+          "t": 4407,
+          "memMB": 1.516,
+          "cpuPercent": 198.2
+        },
+        {
+          "t": 5409,
+          "memMB": 0.78125,
+          "cpuPercent": 152.06
+        },
+        {
+          "t": 6416,
+          "memMB": 0.7578125,
+          "cpuPercent": 0
+        }
+      ]
+    }
+  }
+}

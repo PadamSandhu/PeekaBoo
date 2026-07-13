@@ -1,0 +1,124 @@
+{
+  "target": "go-gin",
+  "port": 3002,
+  "coldStartMs": 2,
+  "idleMemMB": 7.863,
+  "error": null,
+  "scenarios": {
+    "ping": {
+      "summaryFile": "go-gin-ping.summary.json",
+      "samples": [
+        {
+          "t": 2021,
+          "memMB": 19.54,
+          "cpuPercent": 213.81
+        },
+        {
+          "t": 4024,
+          "memMB": 18.92,
+          "cpuPercent": 209.51
+        },
+        {
+          "t": 4025,
+          "memMB": 18.92,
+          "cpuPercent": 209.51
+        },
+        {
+          "t": 5026,
+          "memMB": 18.73,
+          "cpuPercent": 214.58
+        },
+        {
+          "t": 6032,
+          "memMB": 45.64,
+          "cpuPercent": 146.43
+        }
+      ]
+    },
+    "serialize": {
+      "summaryFile": "go-gin-serialize.summary.json",
+      "samples": [
+        {
+          "t": 2023,
+          "memMB": 58.47,
+          "cpuPercent": 205.3
+        },
+        {
+          "t": 3027,
+          "memMB": 51.55,
+          "cpuPercent": 202.68
+        },
+        {
+          "t": 4028,
+          "memMB": 45.32,
+          "cpuPercent": 201.95
+        },
+        {
+          "t": 5031,
+          "memMB": 57.69,
+          "cpuPercent": 203.47
+        },
+        {
+          "t": 7044,
+          "memMB": 118.5,
+          "cpuPercent": 200.86
+        }
+      ]
+    },
+    "parse": {
+      "summaryFile": "go-gin-parse.summary.json",
+      "samples": [
+        {
+          "t": 2034,
+          "memMB": 120,
+          "cpuPercent": 200.43
+        },
+        {
+          "t": 4044,
+          "memMB": 116.1,
+          "cpuPercent": 199.64
+        },
+        {
+          "t": 4044,
+          "memMB": 116.1,
+          "cpuPercent": 199.64
+        },
+        {
+          "t": 5044,
+          "memMB": 104.4,
+          "cpuPercent": 199.06
+        },
+        {
+          "t": 6049,
+          "memMB": 60.38,
+          "cpuPercent": 131.14
+        }
+      ]
+    },
+    "compute": {
+      "summaryFile": "go-gin-compute.summary.json",
+      "samples": [
+        {
+          "t": 2540,
+          "memMB": 57.96,
+          "cpuPercent": 200.89
+        },
+        {
+          "t": 3546,
+          "memMB": 58.43,
+          "cpuPercent": 199.08
+        },
+        {
+          "t": 4550,
+          "memMB": 58.02,
+          "cpuPercent": 199.52
+        },
+        {
+          "t": 5552,
+          "memMB": 54.3,
+          "cpuPercent": 121.82
+        }
+      ]
+    }
+  }
+}

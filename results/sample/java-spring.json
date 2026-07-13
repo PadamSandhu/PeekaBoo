@@ -1,0 +1,129 @@
+{
+  "target": "java-spring",
+  "port": 3004,
+  "coldStartMs": 1079,
+  "idleMemMB": 199.6,
+  "error": null,
+  "scenarios": {
+    "ping": {
+      "summaryFile": "java-spring-ping.summary.json",
+      "samples": [
+        {
+          "t": 2025,
+          "memMB": 315,
+          "cpuPercent": 201.72
+        },
+        {
+          "t": 4030,
+          "memMB": 319.2,
+          "cpuPercent": 201.44
+        },
+        {
+          "t": 5032,
+          "memMB": 319.2,
+          "cpuPercent": 200.92
+        },
+        {
+          "t": 6042,
+          "memMB": 329.2,
+          "cpuPercent": 135.55
+        },
+        {
+          "t": 6042,
+          "memMB": 329.2,
+          "cpuPercent": 135.55
+        }
+      ]
+    },
+    "serialize": {
+      "summaryFile": "java-spring-serialize.summary.json",
+      "samples": [
+        {
+          "t": 2030,
+          "memMB": 349.9,
+          "cpuPercent": 201.57
+        },
+        {
+          "t": 3031,
+          "memMB": 350.4,
+          "cpuPercent": 200.86
+        },
+        {
+          "t": 4034,
+          "memMB": 349.4,
+          "cpuPercent": 199.79
+        },
+        {
+          "t": 6049,
+          "memMB": 353.9,
+          "cpuPercent": 137.99
+        },
+        {
+          "t": 7057,
+          "memMB": 365.7,
+          "cpuPercent": 199.59
+        }
+      ]
+    },
+    "parse": {
+      "summaryFile": "java-spring-parse.summary.json",
+      "samples": [
+        {
+          "t": 2031,
+          "memMB": 378.8,
+          "cpuPercent": 196.6
+        },
+        {
+          "t": 3033,
+          "memMB": 379.2,
+          "cpuPercent": 198.05
+        },
+        {
+          "t": 4035,
+          "memMB": 379.5,
+          "cpuPercent": 205.99
+        },
+        {
+          "t": 5038,
+          "memMB": 380.1,
+          "cpuPercent": 200.33
+        },
+        {
+          "t": 6052,
+          "memMB": 375.6,
+          "cpuPercent": 132.56
+        }
+      ]
+    },
+    "compute": {
+      "summaryFile": "java-spring-compute.summary.json",
+      "samples": [
+        {
+          "t": 2025,
+          "memMB": 378.4,
+          "cpuPercent": 193.9
+        },
+        {
+          "t": 3027,
+          "memMB": 377.8,
+          "cpuPercent": 210.41
+        },
+        {
+          "t": 4031,
+          "memMB": 377.8,
+          "cpuPercent": 195.35
+        },
+        {
+          "t": 5033,
+          "memMB": 377.7,
+          "cpuPercent": 202.88
+        },
+        {
+          "t": 7054,
+          "memMB": 376.3,
+          "cpuPercent": 0.34
+        }
+      ]
+    }
+  }
+}

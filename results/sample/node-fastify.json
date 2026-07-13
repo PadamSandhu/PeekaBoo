@@ -1,0 +1,129 @@
+{
+  "target": "node-fastify",
+  "port": 3001,
+  "coldStartMs": 131,
+  "idleMemMB": 29.53,
+  "error": null,
+  "scenarios": {
+    "ping": {
+      "summaryFile": "node-fastify-ping.summary.json",
+      "samples": [
+        {
+          "t": 2035,
+          "memMB": 32.38,
+          "cpuPercent": 92.09
+        },
+        {
+          "t": 3037,
+          "memMB": 32.51,
+          "cpuPercent": 92.74
+        },
+        {
+          "t": 5040,
+          "memMB": 32.55,
+          "cpuPercent": 94.33
+        },
+        {
+          "t": 5040,
+          "memMB": 32.55,
+          "cpuPercent": 94.33
+        },
+        {
+          "t": 6046,
+          "memMB": 56.48,
+          "cpuPercent": 83.99
+        }
+      ]
+    },
+    "serialize": {
+      "summaryFile": "node-fastify-serialize.summary.json",
+      "samples": [
+        {
+          "t": 2019,
+          "memMB": 68.84,
+          "cpuPercent": 130.11
+        },
+        {
+          "t": 3019,
+          "memMB": 73.71,
+          "cpuPercent": 129.32
+        },
+        {
+          "t": 4021,
+          "memMB": 73.55,
+          "cpuPercent": 128.06
+        },
+        {
+          "t": 5022,
+          "memMB": 74.32,
+          "cpuPercent": 129.23
+        },
+        {
+          "t": 7026,
+          "memMB": 77.4,
+          "cpuPercent": 137.76
+        }
+      ]
+    },
+    "parse": {
+      "summaryFile": "node-fastify-parse.summary.json",
+      "samples": [
+        {
+          "t": 2021,
+          "memMB": 77.71,
+          "cpuPercent": 136
+        },
+        {
+          "t": 4025,
+          "memMB": 77.69,
+          "cpuPercent": 135.26
+        },
+        {
+          "t": 4025,
+          "memMB": 77.69,
+          "cpuPercent": 135.26
+        },
+        {
+          "t": 6031,
+          "memMB": 73.9,
+          "cpuPercent": 78.86
+        },
+        {
+          "t": 6031,
+          "memMB": 73.9,
+          "cpuPercent": 78.86
+        }
+      ]
+    },
+    "compute": {
+      "summaryFile": "node-fastify-compute.summary.json",
+      "samples": [
+        {
+          "t": 2611,
+          "memMB": 74.18,
+          "cpuPercent": 107.94
+        },
+        {
+          "t": 3612,
+          "memMB": 73.86,
+          "cpuPercent": 107.77
+        },
+        {
+          "t": 4615,
+          "memMB": 74.23,
+          "cpuPercent": 107.9
+        },
+        {
+          "t": 5614,
+          "memMB": 72.74,
+          "cpuPercent": 68.98
+        },
+        {
+          "t": 6631,
+          "memMB": 72.74,
+          "cpuPercent": 0
+        }
+      ]
+    }
+  }
+}
