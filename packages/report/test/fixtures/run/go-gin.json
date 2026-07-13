@@ -1,0 +1,13 @@
+{
+  "target": "go-gin",
+  "port": 3002,
+  "coldStartMs": 312,
+  "idleMemMB": 8.2,
+  "error": null,
+  "scenarios": {
+    "ping": {
+      "summaryFile": "go-gin-ping.summary.json",
+      "samples": [{ "t": 1000, "memMB": 30.0, "cpuPercent": 150.0 }, { "t": 2000, "memMB": 41.2, "cpuPercent": 180.0 }]
+    }
+  }
+}

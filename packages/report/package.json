@@ -1,0 +1,13 @@
+{
+  "name": "@peekaboo/report",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "echarts": "^5.5.0",
+    "sharp": "^0.33.0"
+  }
+}

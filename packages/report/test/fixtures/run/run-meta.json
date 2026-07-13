@@ -1,0 +1,1 @@
+{ "startedAt": "2026-07-12T00:00:00.000Z", "quick": true, "machine": { "cpus": 8 }, "settings": { "warmup": "3s", "duration": "5s" } }
