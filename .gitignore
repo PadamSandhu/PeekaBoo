@@ -9,3 +9,4 @@ servers/java-spring/.gradle/
 **/.project
 **/.settings/
 .superpowers/
+docs/superpowers/
