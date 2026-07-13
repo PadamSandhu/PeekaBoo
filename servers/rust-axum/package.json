@@ -1,0 +1,8 @@
+{
+  "name": "@peekaboo/rust-axum",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "docker build -t peekaboo/rust-axum ."
+  }
+}
