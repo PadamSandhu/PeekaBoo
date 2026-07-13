@@ -1,0 +1,33 @@
+# PeekaBoo benchmark configuration.
+# Add a scenario: drop a k6 script in scenarios/ and add an entry below.
+# Add a language: create servers/<name>/ with a Dockerfile implementing the
+# API contract (docs/api-contract.md), add it to docker-compose.yml with the
+# same limits, then list it under targets.
+
+settings:
+  warmup: 15s      # discarded warmup run before each measured run
+  duration: 30s    # measured run length
+
+quick:             # applied with --quick (CI / smoke)
+  warmup: 3s
+  duration: 5s
+
+targets:
+  - name: node-fastify
+    port: 3001
+  - name: go-gin
+    port: 3002
+  - name: rust-axum
+    port: 3003
+  - name: java-spring
+    port: 3004
+
+scenarios:
+  - name: ping
+    env: { VUS: 50 }
+  - name: serialize
+    env: { VUS: 50, ITEMS: 1000 }
+  - name: parse
+    env: { VUS: 50, ITEMS: 1000 }
+  - name: compute
+    env: { VUS: 25, N: 5000 }
