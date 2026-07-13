@@ -82,7 +82,7 @@ This runs the warmup (3 s) + measured (5 s) cycle against all four targets. Conf
 
 - k6 exits with 0 failures
 - A `results/<timestamp>/` directory was created
-- Each target directory contains `<target>-mixed.summary.json`
+- The `results/<timestamp>/` directory contains a `<target>-mixed.summary.json` file for each target
 
 Once the quick run passes, run the full benchmark:
 

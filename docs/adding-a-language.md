@@ -78,6 +78,8 @@ Open `docker-compose.yml` and add a service block. Three things are required:
 2. Use the next free host port (existing: 3001–3004; the next is 3005)
 3. Join the `benchnet` network so k6 can reach the server by service name
 
+The compose-internal key `benchnet` is exposed externally as `peekaboo_benchnet` — that's the name the k6 runner attaches to; you don't need to change either.
+
 ```yaml
   python-fastapi:
     build: ./servers/python-fastapi
