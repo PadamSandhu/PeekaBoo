@@ -1,0 +1,12 @@
+{
+  "name": "@peekaboo/bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0"
+  }
+}
