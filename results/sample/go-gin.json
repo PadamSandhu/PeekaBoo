@@ -1,37 +1,37 @@
 {
   "target": "go-gin",
   "port": 3002,
-  "coldStartMs": 2,
-  "idleMemMB": 7.863,
+  "coldStartMs": 221,
+  "idleMemMB": 8.02,
   "error": null,
   "scenarios": {
     "ping": {
       "summaryFile": "go-gin-ping.summary.json",
       "samples": [
         {
-          "t": 2021,
-          "memMB": 19.54,
-          "cpuPercent": 213.81
+          "t": 2026,
+          "memMB": 12.32,
+          "cpuPercent": 167.44
         },
         {
-          "t": 4024,
-          "memMB": 18.92,
-          "cpuPercent": 209.51
+          "t": 3027,
+          "memMB": 12.95,
+          "cpuPercent": 173.67
         },
         {
-          "t": 4025,
-          "memMB": 18.92,
-          "cpuPercent": 209.51
+          "t": 4030,
+          "memMB": 12.57,
+          "cpuPercent": 175.73
         },
         {
-          "t": 5026,
-          "memMB": 18.73,
-          "cpuPercent": 214.58
+          "t": 5031,
+          "memMB": 12.81,
+          "cpuPercent": 179.21
         },
         {
-          "t": 6032,
-          "memMB": 45.64,
-          "cpuPercent": 146.43
+          "t": 6034,
+          "memMB": 22.32,
+          "cpuPercent": 94.29
         }
       ]
     },
@@ -39,29 +39,29 @@
       "summaryFile": "go-gin-serialize.summary.json",
       "samples": [
         {
-          "t": 2023,
-          "memMB": 58.47,
-          "cpuPercent": 205.3
+          "t": 2028,
+          "memMB": 22.23,
+          "cpuPercent": 194.69
         },
         {
-          "t": 3027,
-          "memMB": 51.55,
-          "cpuPercent": 202.68
+          "t": 3032,
+          "memMB": 25.45,
+          "cpuPercent": 194.3
         },
         {
-          "t": 4028,
-          "memMB": 45.32,
-          "cpuPercent": 201.95
+          "t": 4033,
+          "memMB": 24.11,
+          "cpuPercent": 194.9
         },
         {
-          "t": 5031,
-          "memMB": 57.69,
-          "cpuPercent": 203.47
+          "t": 5035,
+          "memMB": 24.14,
+          "cpuPercent": 195.2
         },
         {
-          "t": 7044,
-          "memMB": 118.5,
-          "cpuPercent": 200.86
+          "t": 6039,
+          "memMB": 43.35,
+          "cpuPercent": 118.87
         }
       ]
     },
@@ -69,29 +69,29 @@
       "summaryFile": "go-gin-parse.summary.json",
       "samples": [
         {
-          "t": 2034,
-          "memMB": 120,
-          "cpuPercent": 200.43
+          "t": 2020,
+          "memMB": 43.45,
+          "cpuPercent": 194.16
         },
         {
-          "t": 4044,
-          "memMB": 116.1,
-          "cpuPercent": 199.64
+          "t": 4023,
+          "memMB": 38.39,
+          "cpuPercent": 196.39
         },
         {
-          "t": 4044,
-          "memMB": 116.1,
-          "cpuPercent": 199.64
+          "t": 5025,
+          "memMB": 37.86,
+          "cpuPercent": 196.34
         },
         {
-          "t": 5044,
-          "memMB": 104.4,
-          "cpuPercent": 199.06
+          "t": 6030,
+          "memMB": 20.36,
+          "cpuPercent": 125.71
         },
         {
-          "t": 6049,
-          "memMB": 60.38,
-          "cpuPercent": 131.14
+          "t": 7032,
+          "memMB": 20.36,
+          "cpuPercent": 191.43
         }
       ]
     },
@@ -99,24 +99,24 @@
       "summaryFile": "go-gin-compute.summary.json",
       "samples": [
         {
-          "t": 2540,
-          "memMB": 57.96,
-          "cpuPercent": 200.89
+          "t": 2262,
+          "memMB": 20.6,
+          "cpuPercent": 194.03
         },
         {
-          "t": 3546,
-          "memMB": 58.43,
-          "cpuPercent": 199.08
+          "t": 3260,
+          "memMB": 20.53,
+          "cpuPercent": 191.77
         },
         {
-          "t": 4550,
-          "memMB": 58.02,
-          "cpuPercent": 199.52
+          "t": 4259,
+          "memMB": 20.24,
+          "cpuPercent": 192.08
         },
         {
-          "t": 5552,
-          "memMB": 54.3,
-          "cpuPercent": 121.82
+          "t": 5273,
+          "memMB": 19.81,
+          "cpuPercent": 175.56
         }
       ]
     }

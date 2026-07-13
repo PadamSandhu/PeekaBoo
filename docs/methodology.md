@@ -54,7 +54,7 @@ Rust's LTO pass merges codegen units across crates for maximum inlining — this
 
 ### Cold start
 
-Time from `docker compose up` to the first successful `GET /health` response, polled in a tight loop. This includes:
+Time from the container start command to the first successful `/health` response, polled in a tight loop. The timer starts immediately before `docker compose up` is called, so it includes both the time Docker takes to start the container and the time the server process takes to become ready. This includes:
 
 - Container start
 - Runtime init (JVM class loading, GC threads, Go runtime, Node.js V8 init)
@@ -127,7 +127,7 @@ Docker on macOS runs inside a Linux VM (Apple Virtualization Framework or QEMU d
 
 ### Laptop thermal throttling
 
-A full benchmark run (`pnpm bench`, no `--quick`) takes roughly 30–45 minutes. Sustained CPU load at 2 vCPUs per container for that duration will cause a laptop to throttle, especially on battery. For results you intend to share:
+A full benchmark run (`pnpm bench`, no `--quick`) takes roughly ~15–20 minutes. Sustained CPU load at 2 vCPUs per container for that duration will cause a laptop to throttle, especially on battery. For results you intend to share:
 
 - Run on mains power.
 - Close other applications (especially browsers, Slack, and anything that does periodic CPU work).
@@ -139,6 +139,22 @@ k6 itself consumes CPU to generate load and track statistics. It runs as a Docke
 
 The `compute` scenario runs at 25 VUs instead of 50 to reduce this effect — CPU-bound responses take longer, so fewer concurrent VUs are needed to saturate the server. If you see k6 consuming more CPU than the server in `docker stats`, reduce VUs in `bench.config.yaml`.
 
+### Node.js single event loop
+
+Node.js runs a single event-loop process with no cluster mode. On a compute-bound scenario it can use at most 1 of the 2 allocated CPUs by design — the second CPU sits idle. This is a deliberate choice: single-threaded event-loop performance is the core of the Node story, and adding cluster mode would make it a different program. The compute scenario results reflect that constraint accurately; it is part of the story being taught.
+
 ### JVM first-run behavior
 
 Even with the warmup phase, the first full benchmark run after a fresh `pnpm build` may show slightly different Spring Boot numbers than subsequent runs because the JVM's profile-guided optimizations accumulate over time. For representative JVM numbers, consider running the benchmark twice and using the second result.
+
+## Framework defaults we explicitly changed (and why)
+
+Some framework/runtime defaults create unfair asymmetries. The following table documents every non-default setting we applied and the reason.
+
+| Setting | Target | Default | Changed to | Why |
+|---------|--------|---------|------------|-----|
+| `GOMAXPROCS` | `go-gin` | host CPU count | `2` | Go 1.23's runtime is not cgroup-aware and sizes its thread pool to all host CPUs, not the 2 CPUs the container is limited to. |
+| `server.tomcat.max-keep-alive-requests` | `java-spring` | `100` | `-1` (unlimited) | Tomcat closes keep-alive connections after 100 requests by default, causing connection churn that the other servers do not experience. |
+| `-XX:MaxRAMPercentage` | `java-spring` | 25% | `75` | The JVM's default heap cap is far below the container's 512 MB limit; without this flag the JVM would run with ~128 MB heap inside a 512 MB container. |
+| `NODE_ENV` | `node-fastify` | unset | `production` | Fastify and its middleware enable development-mode logging and checks when `NODE_ENV` is not `production`, which adds overhead not present in production deployments. |
+| Body limit on `POST /parse` | all four | varies | 10 MB | Axum and Fastify enforce 10 MB by default or by explicit config; Gin and Spring required explicit enforcement to match.

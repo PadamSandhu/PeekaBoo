@@ -23,7 +23,7 @@ git clone <repo-url> && cd PeekaBoo
 pnpm install
 pnpm build          # builds all four Docker images via Turborepo
 pnpm contract       # verifies every server implements the identical API
-pnpm bench --quick  # smoke run (~3 min); drop --quick for the full 30s runs
+pnpm bench --quick  # smoke run (~7 min); drop --quick for the full 30s runs
 pnpm report         # renders charts + report.html from the latest run
 ```
 
@@ -92,7 +92,7 @@ These charts are from a **quick-mode run** (3 s warmup, 5 s load) on an Apple M4
 
 ![Cold-start time per target](results/sample/report/startup.png)
 
-> For the full interactive report (p99 latency, memory, sortable table) run `pnpm report results/sample` and open `results/sample/report/report.html`.
+> For the full interactive report (p99 latency, memory, sortable table) run `pnpm report results/sample` and open `results/sample/report/report.html`. Note: running `pnpm report results/sample` writes files inside the committed sample directory. To avoid dirtying git, use: `cp -r results/sample /tmp/peekaboo-sample && pnpm report /tmp/peekaboo-sample`.
 
 ## Going further
 

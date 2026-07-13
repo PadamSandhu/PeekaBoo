@@ -193,8 +193,8 @@ Before submitting a new language implementation, confirm:
 `pnpm contract --target <name>` checks the first six items automatically. Test the body limit manually:
 
 ```bash
-# generate ~11 MB of JSON
-python3 -c "import json,sys; sys.stdout.write(json.dumps({'items': list(range(500000))}))" > /tmp/big.json
+# generate ~12 MB of JSON
+python3 -c "import json,sys; sys.stdout.write(json.dumps({'items': list(range(1500000))}))" > /tmp/big.json
 curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:3005/parse \
   -H 'content-type: application/json' --data-binary @/tmp/big.json
 # expect 413 or similar (not 200)

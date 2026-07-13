@@ -1,37 +1,37 @@
 {
   "target": "node-fastify",
   "port": 3001,
-  "coldStartMs": 131,
-  "idleMemMB": 29.53,
+  "coldStartMs": 383,
+  "idleMemMB": 29.61,
   "error": null,
   "scenarios": {
     "ping": {
       "summaryFile": "node-fastify-ping.summary.json",
       "samples": [
         {
-          "t": 2035,
-          "memMB": 32.38,
-          "cpuPercent": 92.09
+          "t": 2030,
+          "memMB": 32.22,
+          "cpuPercent": 90.82
         },
         {
-          "t": 3037,
-          "memMB": 32.51,
-          "cpuPercent": 92.74
+          "t": 4035,
+          "memMB": 32.59,
+          "cpuPercent": 93.26
         },
         {
-          "t": 5040,
-          "memMB": 32.55,
-          "cpuPercent": 94.33
+          "t": 4035,
+          "memMB": 32.59,
+          "cpuPercent": 93.26
         },
         {
-          "t": 5040,
-          "memMB": 32.55,
-          "cpuPercent": 94.33
+          "t": 5038,
+          "memMB": 32.44,
+          "cpuPercent": 95.39
         },
         {
-          "t": 6046,
-          "memMB": 56.48,
-          "cpuPercent": 83.99
+          "t": 6045,
+          "memMB": 37.08,
+          "cpuPercent": 61.22
         }
       ]
     },
@@ -39,29 +39,29 @@
       "summaryFile": "node-fastify-serialize.summary.json",
       "samples": [
         {
-          "t": 2019,
-          "memMB": 68.84,
-          "cpuPercent": 130.11
+          "t": 2027,
+          "memMB": 42.13,
+          "cpuPercent": 101.19
         },
         {
-          "t": 3019,
-          "memMB": 73.71,
-          "cpuPercent": 129.32
+          "t": 4029,
+          "memMB": 41.89,
+          "cpuPercent": 100.88
         },
         {
-          "t": 4021,
-          "memMB": 73.55,
-          "cpuPercent": 128.06
+          "t": 4029,
+          "memMB": 41.89,
+          "cpuPercent": 100.88
         },
         {
-          "t": 5022,
-          "memMB": 74.32,
-          "cpuPercent": 129.23
+          "t": 5030,
+          "memMB": 42.27,
+          "cpuPercent": 100.52
         },
         {
-          "t": 7026,
-          "memMB": 77.4,
-          "cpuPercent": 137.76
+          "t": 6035,
+          "memMB": 65.97,
+          "cpuPercent": 72.45
         }
       ]
     },
@@ -69,29 +69,29 @@
       "summaryFile": "node-fastify-parse.summary.json",
       "samples": [
         {
-          "t": 2021,
-          "memMB": 77.71,
-          "cpuPercent": 136
+          "t": 2023,
+          "memMB": 66.77,
+          "cpuPercent": 135.53
         },
         {
-          "t": 4025,
-          "memMB": 77.69,
-          "cpuPercent": 135.26
+          "t": 3025,
+          "memMB": 66.7,
+          "cpuPercent": 135.45
         },
         {
-          "t": 4025,
-          "memMB": 77.69,
-          "cpuPercent": 135.26
+          "t": 4026,
+          "memMB": 66.64,
+          "cpuPercent": 135.32
         },
         {
-          "t": 6031,
-          "memMB": 73.9,
-          "cpuPercent": 78.86
+          "t": 5027,
+          "memMB": 66.64,
+          "cpuPercent": 135.52
         },
         {
-          "t": 6031,
-          "memMB": 73.9,
-          "cpuPercent": 78.86
+          "t": 6032,
+          "memMB": 63.1,
+          "cpuPercent": 76.58
         }
       ]
     },
@@ -99,28 +99,28 @@
       "summaryFile": "node-fastify-compute.summary.json",
       "samples": [
         {
-          "t": 2611,
-          "memMB": 74.18,
-          "cpuPercent": 107.94
+          "t": 2023,
+          "memMB": 63.15,
+          "cpuPercent": 107.55
         },
         {
-          "t": 3612,
-          "memMB": 73.86,
-          "cpuPercent": 107.77
+          "t": 4025,
+          "memMB": 63.92,
+          "cpuPercent": 106.7
         },
         {
-          "t": 4615,
-          "memMB": 74.23,
-          "cpuPercent": 107.9
+          "t": 5026,
+          "memMB": 62.8,
+          "cpuPercent": 106.75
         },
         {
-          "t": 5614,
-          "memMB": 72.74,
-          "cpuPercent": 68.98
+          "t": 6040,
+          "memMB": 61.92,
+          "cpuPercent": 23.99
         },
         {
-          "t": 6631,
-          "memMB": 72.74,
+          "t": 7045,
+          "memMB": 61.92,
           "cpuPercent": 0
         }
       ]

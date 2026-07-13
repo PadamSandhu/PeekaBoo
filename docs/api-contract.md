@@ -17,7 +17,7 @@ pnpm contract --target go-gin  # checks one target
 
 - All responses use `Content-Type: application/json`.
 - For `GET` endpoints with numeric query parameters: missing, non-numeric, or negative values fall back to the documented default; `0` is valid; values above the documented maximum are clamped to the maximum.
-- The body size limit for `POST /parse` is **10 MB**.
+- The body size limit for `POST /parse` is **10 MB** on all four servers. Note: integer prices (e.g. `i * 1.5` where `i = 0`) may serialize as `0` or `0.0` depending on the language — both are acceptable.
 
 ---
 
