@@ -13,6 +13,8 @@ test('aggregates a run directory', async () => {
   const gin = agg.targets[0]
   assert.equal(gin.name, 'go-gin')
   assert.equal(gin.coldStartMs, 312)
+  assert.equal(gin.idleMemMB, 8.2)
+  assert.strictEqual(gin.error, null)
   const ping = gin.scenarios.ping
   assert.equal(ping.rps, 12345.6)
   assert.equal(ping.p50, 3.1)
