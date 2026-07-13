@@ -1,8 +1,10 @@
+const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
 export function renderHtml({ meta, svgs, tableRows }) {
   const rows = tableRows
     .map(
       (r) =>
-        `<tr><td>${r.target}</td><td>${r.scenario}</td><td>${r.rps ?? '—'}</td><td>${r.p50 ?? '—'}</td><td>${r.p95 ?? '—'}</td><td>${r.p99 ?? '—'}</td><td>${r.maxMemMB ?? '—'}</td></tr>`
+        `<tr><td>${esc(r.target)}</td><td>${esc(r.scenario)}</td><td>${r.rps ?? '—'}</td><td>${r.p50 ?? '—'}</td><td>${r.p95 ?? '—'}</td><td>${r.p99 ?? '—'}</td><td>${r.maxMemMB ?? '—'}</td></tr>`
     )
     .join('\n')
   return `<!doctype html>
@@ -17,8 +19,8 @@ export function renderHtml({ meta, svgs, tableRows }) {
 </style></head>
 <body>
 <h1>PeekaBoo benchmark report</h1>
-<p class="meta">${meta.startedAt} · ${meta.machine?.cpuModel ?? ''} (${meta.machine?.cpus ?? '?'} cores) · warmup ${meta.settings?.warmup} / measured ${meta.settings?.duration}${meta.quick ? ' · QUICK MODE (short runs — numbers are indicative only)' : ''}</p>
-<p class="meta">${meta.note ?? ''}</p>
+<p class="meta">${esc(meta.startedAt)} · ${esc(meta.machine?.cpuModel ?? '')} (${meta.machine?.cpus ?? '?'} cores) · warmup ${esc(meta.settings?.warmup)} / measured ${esc(meta.settings?.duration)}${meta.quick ? ' · QUICK MODE (short runs — numbers are indicative only)' : ''}</p>
+<p class="meta">${esc(meta.note ?? '')}</p>
 ${svgs.map((s) => `<figure>${s}</figure>`).join('\n')}
 <h2>Raw numbers</h2>
 <table>
