@@ -19,6 +19,7 @@ export async function runK6({ script, targetName, env, duration, summaryPath, cw
     '-e', `DURATION=${duration}`,
   ]
   for (const [key, value] of Object.entries(env)) args.push('-e', `${key}=${value}`)
+  if (typeof process.getuid === 'function') args.push('--user', String(process.getuid()))
   args.push(K6_IMAGE, 'run')
   if (summaryPath) args.push('--summary-export', `/results/${summaryPath}`)
   args.push(`/scripts/${path.basename(script)}`)

@@ -19,6 +19,12 @@ struct Item {
     tags: Vec<&'static str>,
 }
 
+#[derive(Serialize)]
+struct ItemsResponse {
+    count: usize,
+    items: Vec<Item>,
+}
+
 fn make_items(n: usize) -> Vec<Item> {
     (0..n)
         .map(|i| Item {
@@ -47,9 +53,9 @@ async fn ping() -> Json<Value> {
     Json(json!({"ok": true}))
 }
 
-async fn json_items(Query(params): Query<HashMap<String, String>>) -> Json<Value> {
+async fn json_items(Query(params): Query<HashMap<String, String>>) -> Json<ItemsResponse> {
     let items = make_items(clamp_query(&params, "items", 100, 100_000));
-    Json(json!({"count": items.len(), "items": items}))
+    Json(ItemsResponse { count: items.len(), items })
 }
 
 async fn parse(Json(body): Json<Value>) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
@@ -65,8 +71,12 @@ async fn parse(Json(body): Json<Value>) -> Result<Json<Value>, (StatusCode, Json
 async fn compute(Query(params): Query<HashMap<String, String>>) -> Json<Value> {
     let n = clamp_query(&params, "n", 1000, 10_000_000);
     let mut digest: Vec<u8> = b"peekaboo".to_vec();
-    for _ in 0..n {
-        digest = Sha256::digest(&digest).to_vec();
+    if n > 0 {
+        let mut d = Sha256::digest(&digest);
+        for _ in 1..n {
+            d = Sha256::digest(&d);
+        }
+        digest = d.to_vec();
     }
     Json(json!({"n": n, "digest": hex::encode(digest)}))
 }

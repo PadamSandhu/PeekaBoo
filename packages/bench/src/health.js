@@ -1,10 +1,10 @@
-export async function waitForHealth(url, timeoutMs = 120000) {
-  const start = performance.now()
-  const deadline = start + timeoutMs
-  while (performance.now() < deadline) {
+export async function waitForHealth(url, timeoutMs = 120000, startEpochMs) {
+  const t0 = startEpochMs !== undefined ? startEpochMs : Date.now()
+  const deadline = t0 + timeoutMs
+  while (Date.now() < deadline) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(1000) })
-      if (res.ok) return Math.round(performance.now() - start)
+      if (res.ok) return Date.now() - t0
     } catch {
       // not up yet
     }

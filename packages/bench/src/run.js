@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { loadConfig } from './config.js'
-import { composeUp, composeStop, containerLogs, statsSnapshot, startStatsSampler } from './docker.js'
+import { composeCreate, composeUp, composeStop, containerLogs, statsSnapshot, startStatsSampler } from './docker.js'
 import { waitForHealth } from './health.js'
 import { verifyContract } from './contract.js'
 import { runK6 } from './k6.js'
@@ -22,13 +22,16 @@ export async function runBench({ configPath = 'bench.config.yaml', quick = false
   await writeFile(path.join(outDir, 'run-meta.json'), JSON.stringify(await collectMeta(config, { quick }), null, 2))
   console.log(`results -> ${outDir}`)
 
+  await composeCreate()
+
   for (const t of targets) {
     const result = { target: t.name, port: t.port, coldStartMs: null, idleMemMB: null, error: null, scenarios: {} }
     let sampler
     try {
       console.log(`\n=== ${t.name} ===`)
+      const coldStartBegin = Date.now()
       await composeUp(t.name)
-      result.coldStartMs = await waitForHealth(`http://localhost:${t.port}/health`)
+      result.coldStartMs = await waitForHealth(`http://localhost:${t.port}/health`, 120000, coldStartBegin)
       console.log(`  cold start: ${result.coldStartMs}ms`)
       await verifyContract(`http://localhost:${t.port}`)
       console.log('  contract: OK')

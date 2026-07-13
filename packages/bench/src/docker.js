@@ -4,6 +4,10 @@ import { promisify } from 'node:util'
 const exec = promisify(execFile)
 const COMPOSE_PROJECT = 'peekaboo'
 
+export async function composeCreate() {
+  await exec('docker', ['compose', 'create'])
+}
+
 export async function composeUp(service) {
   await exec('docker', ['compose', 'up', '-d', service])
 }

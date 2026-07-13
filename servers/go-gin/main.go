@@ -55,6 +55,7 @@ func main() {
 	})
 
 	r.POST("/parse", func(c *gin.Context) {
+		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 10<<20)
 		var body struct {
 			Items []any `json:"items"`
 		}

@@ -18,6 +18,7 @@ services:
     <<: *limits
     ports: ["3002:3000"]
     networks: [benchnet]
+    environment: [GOMAXPROCS=2]
 
   rust-axum:
     build: ./servers/rust-axum

@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -50,7 +51,12 @@ public class BenchController {
     }
 
     @PostMapping("/parse")
-    public ResponseEntity<Map<String, Object>> parse(@RequestBody Map<String, Object> body) {
+    public ResponseEntity<Map<String, Object>> parse(
+            @RequestHeader(name = "Content-Length", required = false) Long contentLength,
+            @RequestBody Map<String, Object> body) {
+        if (contentLength != null && contentLength > 10L * 1024 * 1024) {
+            return ResponseEntity.status(413).body(Map.of("error", "payload too large"));
+        }
         if (!(body.get("items") instanceof List<?> list)) {
             return ResponseEntity.badRequest().body(Map.of("error", "items must be an array"));
         }
