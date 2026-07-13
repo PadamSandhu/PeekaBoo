@@ -1,0 +1,9 @@
+node_modules/
+.turbo/
+results/*
+!results/sample/
+servers/go-gin/server
+servers/rust-axum/target/
+servers/java-spring/build/
+servers/java-spring/.gradle/
+.superpowers/
