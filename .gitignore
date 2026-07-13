@@ -6,4 +6,6 @@ servers/go-gin/server
 servers/rust-axum/target/
 servers/java-spring/build/
 servers/java-spring/.gradle/
+servers/java-spring/.project
+servers/java-spring/.settings/
 .superpowers/
