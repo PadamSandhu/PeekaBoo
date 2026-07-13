@@ -1,0 +1,38 @@
+name: peekaboo
+
+x-limits: &limits
+  cpus: 2
+  mem_limit: 512m
+
+services:
+  node-fastify:
+    build: ./servers/node-fastify
+    image: peekaboo/node-fastify
+    <<: *limits
+    ports: ["3001:3000"]
+    networks: [benchnet]
+
+  go-gin:
+    build: ./servers/go-gin
+    image: peekaboo/go-gin
+    <<: *limits
+    ports: ["3002:3000"]
+    networks: [benchnet]
+
+  rust-axum:
+    build: ./servers/rust-axum
+    image: peekaboo/rust-axum
+    <<: *limits
+    ports: ["3003:3000"]
+    networks: [benchnet]
+
+  java-spring:
+    build: ./servers/java-spring
+    image: peekaboo/java-spring
+    <<: *limits
+    ports: ["3004:3000"]
+    networks: [benchnet]
+
+networks:
+  benchnet:
+    name: peekaboo_benchnet
