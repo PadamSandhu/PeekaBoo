@@ -34,7 +34,7 @@ importers:
   servers/node-fastify:
     dependencies:
       fastify:
-        specifier: ^5.0.0
+        specifier: 5.10.0
         version: 5.10.0
 
   servers/rust-axum: {}
