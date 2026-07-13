@@ -54,3 +54,15 @@ test('rejects target missing port', async () => {
     await assert.rejects(() => loadConfig(file), /port/)
   })
 })
+
+test('rejects config without scenarios', async () => {
+  await withConfig('targets: [{ name: x, port: 3001 }]', async (file) => {
+    await assert.rejects(() => loadConfig(file), /scenarios/)
+  })
+})
+
+test('rejects target missing name', async () => {
+  await withConfig('targets: [{ port: 3001 }]\nscenarios: [{ name: ping }]', async (file) => {
+    await assert.rejects(() => loadConfig(file), /name/)
+  })
+})
