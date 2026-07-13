@@ -60,7 +60,9 @@ export async function runBench({ configPath = 'bench.config.yaml', quick = false
 
 export async function runContract({ configPath = 'bench.config.yaml', target } = {}) {
   const config = await loadConfig(configPath)
-  for (const t of only(config.targets, target)) {
+  const targets = only(config.targets, target)
+  if (targets.length === 0) throw new Error(`no target named "${target}" in ${configPath}`)
+  for (const t of targets) {
     await composeUp(t.name)
     try {
       await waitForHealth(`http://localhost:${t.port}/health`)
