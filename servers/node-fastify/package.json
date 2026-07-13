@@ -1,0 +1,12 @@
+{
+  "name": "@peekaboo/node-fastify",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "docker build -t peekaboo/node-fastify ."
+  },
+  "dependencies": {
+    "fastify": "^5.0.0"
+  }
+}
