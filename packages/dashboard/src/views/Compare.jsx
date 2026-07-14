@@ -10,8 +10,16 @@ export default function Compare({ runs, runA, metric, enabled }) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    setBId((current) => {
+      const valid = others.some((r) => r.id === current)
+      return valid ? current : others[0]?.id ?? null
+    })
+  }, [runA.id])
+
+  useEffect(() => {
     if (!bId) return
     setRunB(null)
+    setError(null)
     fetchRun(bId).then(setRunB).catch((err) => setError(err.message))
   }, [bId])
 
