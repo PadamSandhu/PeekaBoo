@@ -10,3 +10,4 @@ servers/java-spring/.gradle/
 **/.settings/
 .superpowers/
 docs/superpowers/
+.DS_Store
