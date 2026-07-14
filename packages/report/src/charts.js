@@ -1,14 +1,7 @@
 import * as echarts from 'echarts'
 import sharp from 'sharp'
-
-export const LANG_COLORS = {
-  'node-fastify': '#68a063',
-  'go-gin': '#00add8',
-  'rust-axum': '#dea584',
-  'java-spring': '#f89820',
-}
-
-const colorOf = (name, i) => LANG_COLORS[name] ?? ['#5470c6', '#91cc75', '#fac858', '#ee6666'][i % 4]
+import { colorOf, LANG_COLORS } from './colors.js'
+export { LANG_COLORS }
 
 export function renderSVG(option, { width = 900, height = 500 } = {}) {
   const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width, height })

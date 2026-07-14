@@ -8,7 +8,8 @@
     "test": "turbo run test",
     "bench": "node packages/bench/src/cli.js run",
     "contract": "node packages/bench/src/cli.js contract",
-    "report": "node packages/report/src/cli.js"
+    "report": "node packages/report/src/cli.js",
+    "dashboard": "pnpm --filter @peekaboo/dashboard dev"
   },
   "devDependencies": {
     "turbo": "^2.1.0"
