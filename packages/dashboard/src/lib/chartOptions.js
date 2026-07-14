@@ -31,14 +31,14 @@ export function okTargets(run, enabled = null) {
   return run.targets.filter((t) => !t.error && (!enabled || enabled.includes(t.name)))
 }
 
-export function scenarioNames(run) {
-  return [...new Set(okTargets(run).flatMap((t) => Object.keys(t.scenarios)))]
+export function scenarioNames(run, enabled = null) {
+  return [...new Set(okTargets(run, enabled).flatMap((t) => Object.keys(t.scenarios)))]
 }
 
 export function metricBars(run, metricKey, enabled = null) {
   const metric = METRICS[metricKey]
   const targets = okTargets(run, enabled)
-  const scenarios = scenarioNames(run)
+  const scenarios = scenarioNames(run, enabled)
   return {
     ...BASE,
     xAxis: { type: 'category', data: scenarios, ...axis() },
@@ -103,14 +103,15 @@ export function coldStartBars(run, enabled = null) {
 
 export function compareBars(runA, runB, metricKey, enabled = null) {
   const metric = METRICS[metricKey]
-  const scenarios = [...new Set([...scenarioNames(runA), ...scenarioNames(runB)])]
+  const scenarios = [...new Set([...scenarioNames(runA, enabled), ...scenarioNames(runB, enabled)])]
+  const names = [...new Set([...okTargets(runA, enabled), ...okTargets(runB, enabled)].map((t) => t.name))]
   const series = []
   for (const [run, tag] of [[runA, 'A'], [runB, 'B']]) {
-    okTargets(run, enabled).forEach((t, i) => {
+    okTargets(run, enabled).forEach((t) => {
       series.push({
         name: `${t.name} (${tag})`,
         type: 'bar',
-        itemStyle: { color: colorOf(t.name, i), opacity: tag === 'B' ? 0.55 : 1 },
+        itemStyle: { color: colorOf(t.name, names.indexOf(t.name)), opacity: tag === 'B' ? 0.55 : 1 },
         data: scenarios.map((s) => metric.pick(t.scenarios[s]) ?? null),
       })
     })

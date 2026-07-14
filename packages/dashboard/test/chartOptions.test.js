@@ -74,3 +74,17 @@ test('headline picks the highest-rps target per scenario', () => {
   assert.equal(h.scenario, 'ping')
   assert.equal(h.winner.name, 'go-gin')
 })
+
+test('scenarioNames respects the enabled filter', () => {
+  assert.deepEqual(scenarioNames(RUN, ['rust-axum']), ['ping'])
+  assert.deepEqual(metricBars(RUN, 'rps', ['rust-axum']).xAxis.data, ['ping'])
+})
+
+test('compareBars gives the same target the same color in A and B, and B is translucent', () => {
+  const opt = compareBars(RUN, RUN_B, 'rps')
+  const a = opt.series.find((s) => s.name === 'go-gin (A)')
+  const b = opt.series.find((s) => s.name === 'go-gin (B)')
+  assert.equal(a.itemStyle.color, b.itemStyle.color)
+  assert.equal(b.itemStyle.opacity, 0.55)
+  assert.equal(a.itemStyle.opacity, 1)
+})
