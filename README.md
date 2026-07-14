@@ -76,6 +76,25 @@ Full contract details (defaults, maxes, response shapes, error cases): [docs/api
 
 Docker on macOS runs inside a Linux VM. **Absolute numbers will be lower than Linux bare metal**, but the relative comparison across all four frameworks remains valid — they all run in the same VM under the same constraints.
 
+## Interactive dashboard
+
+For interactive exploration of benchmark runs, use the live dashboard:
+
+```bash
+pnpm dashboard
+```
+
+Open http://localhost:5173 in your browser. The dashboard automatically discovers every run in `results/` and provides:
+
+- **Overview tab:** headline cards (RPS, p50/p95/p99 latency, memory) and metric bars across all scenarios and targets.
+- **Scenarios tab:** drill down into individual scenarios with detailed charts and hover tooltips.
+- **Memory & cold start tab:** dedicated views for startup time and memory (idle / peak).
+- **Compare tab:** side-by-side comparison of two runs with a delta table showing absolute and percent changes.
+
+All charts support language toggles (click a framework chip to hide/show it) and a metric switcher to view Requests/sec, p50/p95/p99 latency, or memory. Every chart has an **Export PNG** button that downloads a 2× resolution image for reports or presentations.
+
+The dashboard runs entirely on your machine and requires only Node and pnpm — no Docker or additional build steps. You can browse historical runs without re-running benchmarks, and quickly compare results across configurations.
+
 ## Sample results
 
 These charts are from a **quick-mode run** (3 s warmup, 5 s load) on an Apple M4 Max MacBook with Docker Desktop (Apple Silicon). Absolute numbers reflect the macOS VM overhead — run the full bench yourself for bare-metal figures.
