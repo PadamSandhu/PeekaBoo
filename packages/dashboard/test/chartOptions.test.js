@@ -38,10 +38,19 @@ test('metricBars builds one series per ok target with brand colors', () => {
   assert.deepEqual(opt.series[0].data, [2000])
 })
 
-test('scenarioTargetBars pins a single scenario', () => {
+test('scenarioTargetBars pins a single scenario and sorts bars high→low', () => {
   const opt = scenarioTargetBars(RUN, 'ping', 'p95')
   assert.deepEqual(opt.xAxis.data, ['ping'])
-  assert.deepEqual(opt.series.map((s) => s.data[0]), [2, 2.5])
+  // sorted by p95 descending: rust-axum (2.5) before go-gin (2)
+  assert.deepEqual(opt.series.map((s) => s.name), ['rust-axum', 'go-gin'])
+  assert.deepEqual(opt.series.map((s) => s.data[0]), [2.5, 2])
+})
+
+test('metricBars sorts frameworks high→low and supports a log value axis', () => {
+  const linear = metricBars(RUN, 'rps')
+  assert.deepEqual(linear.series.map((s) => s.name), ['go-gin', 'rust-axum']) // 2000 > 1500
+  assert.equal(linear.yAxis.type, 'value')
+  assert.equal(metricBars(RUN, 'rps', null, true).yAxis.type, 'log')
 })
 
 test('memoryLines converts samples to [seconds, MB] pairs', () => {

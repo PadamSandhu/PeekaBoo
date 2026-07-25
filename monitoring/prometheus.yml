@@ -1,0 +1,10 @@
+# k6 pushes metrics via remote-write (enabled with --web.enable-remote-write-receiver
+# in docker-compose.yml), so no scrape config is needed for the load test itself.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

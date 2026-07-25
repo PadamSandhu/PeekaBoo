@@ -2,7 +2,7 @@
 import { mkdir, writeFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { aggregateRun } from './aggregate.js'
-import { renderSVG, svgToPng, rpsChart, latencyChart, startupChart, memoryChart } from './charts.js'
+import { renderSVG, svgToPng, rpsChart, latencyChart, startupChart, memoryChart, scenarioChart } from './charts.js'
 import { renderHtml } from './html.js'
 
 async function newestRun() {
@@ -21,6 +21,7 @@ await mkdir(outDir, { recursive: true })
 
 const scenarioNames = [...new Set(agg.targets.flatMap((t) => Object.keys(t.scenarios)))]
 const charts = [
+  ...scenarioNames.map((s) => [`scenario-${s}`, scenarioChart(agg, s)]),
   ['rps', rpsChart(agg)],
   ['latency-p95', latencyChart(agg, 'p95')],
   ['latency-p99', latencyChart(agg, 'p99')],

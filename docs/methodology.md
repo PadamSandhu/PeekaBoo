@@ -77,6 +77,24 @@ k6's `http_reqs` counter divided by the measurement duration. Reported at the co
 
 k6 records `http_req_duration` for every request. The report shows `avg`, `med` (p50), `p95`, and `p99`. The `summaryTrendStats` line in each scenario script controls exactly which percentiles are exported.
 
+## Scenario design and fairness exclusions
+
+PeekaBoo's scenarios are chosen so no result is decided by a third-party dependency. Every server implements each scenario with its language's **standard library / platform primitives** — the same principle behind the single shared API contract.
+
+Three otherwise-attractive "real-world" scenarios were **deliberately excluded** because they cannot be built fairly across these four languages:
+
+| Excluded scenario | Node | Go | Java | Rust | Verdict |
+|-------------------|------|----|------|------|---------|
+| gzip/deflate compression | `zlib` | `compress/gzip` | `java.util.zip` | **not in std** | Rust would need a crate (`flate2`) the others get for free |
+| base64 encode/decode | `Buffer` | `encoding/base64` | `java.util.Base64` | **not in std** | same dependency asymmetry |
+| regex-heavy text | `RegExp` | `regexp` (RE2) | `java.util.regex` | **not in std** | dependency asymmetry **and** compares regex-engine classes, not languages |
+
+Including any of these would make the benchmark a proxy for a crate choice rather than a language/runtime comparison. The three scenarios that ship (`/render`, `/stream`, `/fanout`) all have first-class standard-library support in every target.
+
+**Async fan-out (`/fanout`) measures the async model as much as the language.** Node uses the event loop (`Promise.all` + `setTimeout`), Go uses goroutines + `WaitGroup`, Rust uses Tokio's `JoinSet` + `tokio::time::sleep`, and Java uses Java 21 virtual threads. `delay` is held at ≥5 ms so per-platform timer resolution stays negligible relative to the sleep.
+
+**Streaming (`/stream`) uses runtime-level primitives, not third-party utilities.** Node's `stream`, Go's `http.Flusher`, and Java's `StreamingResponseBody` are platform features. Rust's equivalent uses `tokio-stream`'s `ReceiverStream`, which is part of the async runtime already under test — analogous to Node's event loop or the servlet container, not an algorithm library.
+
 ## Pinned versions
 
 All tool versions are pinned to ensure reproducibility across machines and over time:
@@ -157,4 +175,8 @@ Some framework/runtime defaults create unfair asymmetries. The following table d
 | `server.tomcat.max-keep-alive-requests` | `java-spring` | `100` | `-1` (unlimited) | Tomcat closes keep-alive connections after 100 requests by default, causing connection churn that the other servers do not experience. |
 | `-XX:MaxRAMPercentage` | `java-spring` | 25% | `75` | The JVM's default heap cap is far below the container's 512 MB limit; without this flag the JVM would run with ~128 MB heap inside a 512 MB container. |
 | `NODE_ENV` | `node-fastify` | unset | `production` | Fastify and its middleware enable development-mode logging and checks when `NODE_ENV` is not `production`, which adds overhead not present in production deployments. |
-| Body limit on `POST /parse` | all four | varies | 10 MB | Axum and Fastify enforce 10 MB by default or by explicit config; Gin and Spring required explicit enforcement to match.
+| `sha2` `asm` feature | `rust-axum` | software SHA on aarch64 | `features = ["asm"]` (hardware SHA) | RustCrypto's `sha2` 0.10 only compiles the aarch64 hardware-SHA-extension path when the `asm` feature is enabled — otherwise it silently falls back to a pure-software backend. Go (`crypto/sha256`) and Java (`MessageDigest`) both auto-detect and use the CPU's SHA instructions at runtime; without this feature Rust was the lone target running software SHA on the `compute` scenario. Enabling it restores parity (output digests are byte-identical). |
+| Global allocator (`mimalloc`) | `rust-axum` | musl `malloc` | `mimalloc` via `#[global_allocator]` | Rust is the only target built against musl libc, whose default allocator is markedly slower under allocation churn (e.g. deserializing a 1000-item JSON body). Go, Node (V8), and the JVM all ship their own allocators and never touch musl `malloc`. Linking mimalloc gives Rust a comparable production allocator **without changing the base image** (the binary grows a few hundred KB; the image stays the same alpine size class), restoring parity on allocation-heavy scenarios (`parse`, `serialize`, `render`, `stream`). |
+| Body limit on `POST /parse` | all four | varies | 10 MB | Axum and Fastify enforce 10 MB by default or by explicit config; Gin and Spring required explicit enforcement to match. |
+| Graceful shutdown | all four | none (SIGKILL after 5 s) | drain on SIGTERM/SIGINT | Servers were previously SIGKILLed 5 s after `docker compose stop`. Each now traps SIGTERM/SIGINT and drains in-flight requests (Fastify `app.close`, Go `http.Server.Shutdown`, axum `with_graceful_shutdown`, Spring `server.shutdown=graceful`). Teardown only — the measured request path is unchanged. |
+| `PORT` / `HOST` / body limit | all four | hardcoded | env-overridable | Read from env at startup with the previous hardcoded values as defaults, so fairness is unchanged; makes each server runnable outside the compose stack. |

@@ -1,7 +1,7 @@
 import Chart from '../components/Chart.jsx'
 import { headline, metricBars } from '../lib/chartOptions.js'
 
-export default function Overview({ run, metric, enabled }) {
+export default function Overview({ run, metric, enabled, log }) {
   return (
     <>
       <div className="cards">
@@ -19,7 +19,7 @@ export default function Overview({ run, metric, enabled }) {
           </div>
         ))}
       </div>
-      <Chart option={metricBars(run, metric, enabled)} exportName={`${run.id}-${metric}`} />
+      <Chart option={metricBars(run, metric, enabled, log)} exportName={`${run.id}-${metric}`} />
     </>
   )
 }

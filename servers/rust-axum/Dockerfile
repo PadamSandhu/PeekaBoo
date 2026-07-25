@@ -1,5 +1,5 @@
 FROM rust:1.83-alpine AS build
-RUN apk add --no-cache musl-dev
+RUN apk add --no-cache musl-dev build-base
 WORKDIR /app
 COPY Cargo.toml Cargo.lock* ./
 COPY src ./src

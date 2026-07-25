@@ -1,37 +1,162 @@
 {
   "target": "java-spring",
   "port": 3004,
-  "coldStartMs": 1193,
-  "idleMemMB": 161.9,
+  "coldStartMs": 1389,
+  "idleMemMB": 173,
   "error": null,
   "scenarios": {
     "ping": {
       "summaryFile": "java-spring-ping.summary.json",
       "samples": [
         {
-          "t": 2026,
-          "memMB": 280.8,
-          "cpuPercent": 201.97
+          "t": 2021,
+          "memMB": 305.1,
+          "cpuPercent": 210.83
         },
         {
-          "t": 4030,
-          "memMB": 278.6,
-          "cpuPercent": 204.91
+          "t": 3023,
+          "memMB": 304.3,
+          "cpuPercent": 207.46
         },
         {
-          "t": 4030,
-          "memMB": 278.6,
-          "cpuPercent": 204.91
+          "t": 4028,
+          "memMB": 310.4,
+          "cpuPercent": 207.31
         },
         {
-          "t": 5034,
-          "memMB": 281.1,
-          "cpuPercent": 200.4
+          "t": 5029,
+          "memMB": 311.1,
+          "cpuPercent": 205.99
         },
         {
-          "t": 6043,
-          "memMB": 282.3,
-          "cpuPercent": 140.72
+          "t": 6032,
+          "memMB": 310.1,
+          "cpuPercent": 207.22
+        },
+        {
+          "t": 7036,
+          "memMB": 310.4,
+          "cpuPercent": 206.52
+        },
+        {
+          "t": 8037,
+          "memMB": 310.2,
+          "cpuPercent": 209.23
+        },
+        {
+          "t": 9039,
+          "memMB": 310.6,
+          "cpuPercent": 207.69
+        },
+        {
+          "t": 10041,
+          "memMB": 310.4,
+          "cpuPercent": 207.32
+        },
+        {
+          "t": 11043,
+          "memMB": 310.5,
+          "cpuPercent": 206.81
+        },
+        {
+          "t": 12046,
+          "memMB": 310.6,
+          "cpuPercent": 206.23
+        },
+        {
+          "t": 13049,
+          "memMB": 310.8,
+          "cpuPercent": 206.97
+        },
+        {
+          "t": 14055,
+          "memMB": 310.4,
+          "cpuPercent": 208.41
+        },
+        {
+          "t": 15059,
+          "memMB": 310.2,
+          "cpuPercent": 208.58
+        },
+        {
+          "t": 16062,
+          "memMB": 310.2,
+          "cpuPercent": 207.5
+        },
+        {
+          "t": 17064,
+          "memMB": 310.4,
+          "cpuPercent": 207.22
+        },
+        {
+          "t": 18067,
+          "memMB": 311.2,
+          "cpuPercent": 206.32
+        },
+        {
+          "t": 19068,
+          "memMB": 310.1,
+          "cpuPercent": 209.52
+        },
+        {
+          "t": 20069,
+          "memMB": 311.6,
+          "cpuPercent": 205.2
+        },
+        {
+          "t": 21071,
+          "memMB": 310.1,
+          "cpuPercent": 208.31
+        },
+        {
+          "t": 22074,
+          "memMB": 311.5,
+          "cpuPercent": 208.25
+        },
+        {
+          "t": 23076,
+          "memMB": 310.5,
+          "cpuPercent": 208.04
+        },
+        {
+          "t": 24078,
+          "memMB": 310,
+          "cpuPercent": 206.39
+        },
+        {
+          "t": 25080,
+          "memMB": 311.6,
+          "cpuPercent": 210.33
+        },
+        {
+          "t": 26082,
+          "memMB": 310.6,
+          "cpuPercent": 207.76
+        },
+        {
+          "t": 27084,
+          "memMB": 310.5,
+          "cpuPercent": 205.31
+        },
+        {
+          "t": 28083,
+          "memMB": 309.7,
+          "cpuPercent": 207.38
+        },
+        {
+          "t": 29085,
+          "memMB": 310.3,
+          "cpuPercent": 207.86
+        },
+        {
+          "t": 30090,
+          "memMB": 310.4,
+          "cpuPercent": 205.73
+        },
+        {
+          "t": 31103,
+          "memMB": 309.8,
+          "cpuPercent": 87.63
         }
       ]
     },
@@ -39,29 +164,154 @@
       "summaryFile": "java-spring-serialize.summary.json",
       "samples": [
         {
-          "t": 2028,
-          "memMB": 308.5,
-          "cpuPercent": 202.08
+          "t": 2031,
+          "memMB": 338.8,
+          "cpuPercent": 196.67
         },
         {
-          "t": 4035,
-          "memMB": 308.6,
-          "cpuPercent": 197.67
+          "t": 3031,
+          "memMB": 338.2,
+          "cpuPercent": 204.23
         },
         {
-          "t": 5037,
-          "memMB": 307.9,
-          "cpuPercent": 204.8
+          "t": 4039,
+          "memMB": 338.2,
+          "cpuPercent": 197.44
         },
         {
-          "t": 6043,
-          "memMB": 311,
-          "cpuPercent": 134.85
+          "t": 5036,
+          "memMB": 338.6,
+          "cpuPercent": 203.41
         },
         {
-          "t": 6043,
-          "memMB": 311,
-          "cpuPercent": 134.85
+          "t": 6038,
+          "memMB": 339.1,
+          "cpuPercent": 200.31
+        },
+        {
+          "t": 7039,
+          "memMB": 337.6,
+          "cpuPercent": 201.1
+        },
+        {
+          "t": 8043,
+          "memMB": 338.2,
+          "cpuPercent": 198.24
+        },
+        {
+          "t": 9045,
+          "memMB": 337.4,
+          "cpuPercent": 201.1
+        },
+        {
+          "t": 10050,
+          "memMB": 338,
+          "cpuPercent": 198.77
+        },
+        {
+          "t": 11052,
+          "memMB": 337.9,
+          "cpuPercent": 199.68
+        },
+        {
+          "t": 12059,
+          "memMB": 337.6,
+          "cpuPercent": 198.95
+        },
+        {
+          "t": 13070,
+          "memMB": 337.8,
+          "cpuPercent": 197.44
+        },
+        {
+          "t": 14075,
+          "memMB": 338.2,
+          "cpuPercent": 198.6
+        },
+        {
+          "t": 15078,
+          "memMB": 337.8,
+          "cpuPercent": 200.25
+        },
+        {
+          "t": 16077,
+          "memMB": 337.5,
+          "cpuPercent": 199.11
+        },
+        {
+          "t": 17080,
+          "memMB": 337.6,
+          "cpuPercent": 201.17
+        },
+        {
+          "t": 18083,
+          "memMB": 337.5,
+          "cpuPercent": 198.97
+        },
+        {
+          "t": 19093,
+          "memMB": 337.6,
+          "cpuPercent": 198.07
+        },
+        {
+          "t": 20098,
+          "memMB": 337.7,
+          "cpuPercent": 198.72
+        },
+        {
+          "t": 21105,
+          "memMB": 337.8,
+          "cpuPercent": 197.02
+        },
+        {
+          "t": 22107,
+          "memMB": 337.9,
+          "cpuPercent": 199.47
+        },
+        {
+          "t": 23110,
+          "memMB": 338.1,
+          "cpuPercent": 201.19
+        },
+        {
+          "t": 24114,
+          "memMB": 338,
+          "cpuPercent": 199.58
+        },
+        {
+          "t": 25117,
+          "memMB": 338.1,
+          "cpuPercent": 203.94
+        },
+        {
+          "t": 26120,
+          "memMB": 338.4,
+          "cpuPercent": 198.99
+        },
+        {
+          "t": 27121,
+          "memMB": 338.3,
+          "cpuPercent": 202.65
+        },
+        {
+          "t": 28127,
+          "memMB": 338.1,
+          "cpuPercent": 202.03
+        },
+        {
+          "t": 29131,
+          "memMB": 337.7,
+          "cpuPercent": 203.02
+        },
+        {
+          "t": 30135,
+          "memMB": 338.1,
+          "cpuPercent": 202.37
+        },
+        {
+          "t": 31142,
+          "memMB": 343.2,
+          "cpuPercent": 136.76
         }
       ]
     },
@@ -69,29 +319,154 @@
       "summaryFile": "java-spring-parse.summary.json",
       "samples": [
         {
-          "t": 2032,
-          "memMB": 342.2,
-          "cpuPercent": 197.86
+          "t": 2315,
+          "memMB": 378,
+          "cpuPercent": 198.22
         },
         {
-          "t": 4034,
-          "memMB": 342.8,
-          "cpuPercent": 209.22
+          "t": 3314,
+          "memMB": 378.4,
+          "cpuPercent": 196.08
         },
         {
-          "t": 4034,
-          "memMB": 342.8,
-          "cpuPercent": 209.22
+          "t": 4318,
+          "memMB": 384.6,
+          "cpuPercent": 185.97
         },
         {
-          "t": 5036,
-          "memMB": 341.8,
-          "cpuPercent": 197.53
+          "t": 5322,
+          "memMB": 376.9,
+          "cpuPercent": 222.12
         },
         {
-          "t": 7042,
-          "memMB": 341,
-          "cpuPercent": 196.81
+          "t": 6324,
+          "memMB": 369,
+          "cpuPercent": 194.1
+        },
+        {
+          "t": 7324,
+          "memMB": 369.6,
+          "cpuPercent": 195.3
+        },
+        {
+          "t": 8330,
+          "memMB": 369.3,
+          "cpuPercent": 203.79
+        },
+        {
+          "t": 9333,
+          "memMB": 370.3,
+          "cpuPercent": 196.04
+        },
+        {
+          "t": 10336,
+          "memMB": 369.6,
+          "cpuPercent": 200.99
+        },
+        {
+          "t": 11338,
+          "memMB": 369,
+          "cpuPercent": 202.34
+        },
+        {
+          "t": 12343,
+          "memMB": 369.3,
+          "cpuPercent": 196.32
+        },
+        {
+          "t": 13345,
+          "memMB": 369.2,
+          "cpuPercent": 201.09
+        },
+        {
+          "t": 14355,
+          "memMB": 369.3,
+          "cpuPercent": 196.12
+        },
+        {
+          "t": 15362,
+          "memMB": 369.5,
+          "cpuPercent": 199.08
+        },
+        {
+          "t": 16368,
+          "memMB": 373.4,
+          "cpuPercent": 197.43
+        },
+        {
+          "t": 17376,
+          "memMB": 369.1,
+          "cpuPercent": 198.71
+        },
+        {
+          "t": 18383,
+          "memMB": 369.9,
+          "cpuPercent": 197.16
+        },
+        {
+          "t": 19394,
+          "memMB": 369.2,
+          "cpuPercent": 197.38
+        },
+        {
+          "t": 20394,
+          "memMB": 369,
+          "cpuPercent": 205.83
+        },
+        {
+          "t": 21405,
+          "memMB": 369.3,
+          "cpuPercent": 194.79
+        },
+        {
+          "t": 22408,
+          "memMB": 369.4,
+          "cpuPercent": 203.59
+        },
+        {
+          "t": 23408,
+          "memMB": 370.3,
+          "cpuPercent": 201.15
+        },
+        {
+          "t": 24409,
+          "memMB": 370,
+          "cpuPercent": 205.25
+        },
+        {
+          "t": 25420,
+          "memMB": 372,
+          "cpuPercent": 189
+        },
+        {
+          "t": 26422,
+          "memMB": 370,
+          "cpuPercent": 205.82
+        },
+        {
+          "t": 27433,
+          "memMB": 369.3,
+          "cpuPercent": 202.67
+        },
+        {
+          "t": 28433,
+          "memMB": 369.6,
+          "cpuPercent": 191.15
+        },
+        {
+          "t": 29436,
+          "memMB": 369.2,
+          "cpuPercent": 203.96
+        },
+        {
+          "t": 30482,
+          "memMB": 365.1,
+          "cpuPercent": 162.3
+        },
+        {
+          "t": 31495,
+          "memMB": 365.1,
+          "cpuPercent": 185.59
         }
       ]
     },
@@ -99,29 +474,619 @@
       "summaryFile": "java-spring-compute.summary.json",
       "samples": [
         {
-          "t": 2030,
-          "memMB": 341.3,
+          "t": 2024,
+          "memMB": 366.6,
+          "cpuPercent": 199.79
+        },
+        {
+          "t": 3024,
+          "memMB": 366.6,
+          "cpuPercent": 201.61
+        },
+        {
+          "t": 4027,
+          "memMB": 367.5,
+          "cpuPercent": 200.39
+        },
+        {
+          "t": 6035,
+          "memMB": 366.3,
+          "cpuPercent": 201.55
+        },
+        {
+          "t": 6035,
+          "memMB": 366.3,
+          "cpuPercent": 201.55
+        },
+        {
+          "t": 7036,
+          "memMB": 366.9,
+          "cpuPercent": 202.23
+        },
+        {
+          "t": 8039,
+          "memMB": 366.2,
+          "cpuPercent": 201.17
+        },
+        {
+          "t": 9041,
+          "memMB": 367.1,
+          "cpuPercent": 200.15
+        },
+        {
+          "t": 10044,
+          "memMB": 366.6,
           "cpuPercent": 201.2
         },
         {
+          "t": 11047,
+          "memMB": 366.9,
+          "cpuPercent": 203.43
+        },
+        {
+          "t": 12051,
+          "memMB": 366.7,
+          "cpuPercent": 202.38
+        },
+        {
+          "t": 13053,
+          "memMB": 366.6,
+          "cpuPercent": 199.22
+        },
+        {
+          "t": 14057,
+          "memMB": 365.7,
+          "cpuPercent": 202.04
+        },
+        {
+          "t": 15058,
+          "memMB": 366,
+          "cpuPercent": 201.98
+        },
+        {
+          "t": 16061,
+          "memMB": 366.8,
+          "cpuPercent": 201.68
+        },
+        {
+          "t": 17066,
+          "memMB": 366.6,
+          "cpuPercent": 199.65
+        },
+        {
+          "t": 18071,
+          "memMB": 365.9,
+          "cpuPercent": 199.71
+        },
+        {
+          "t": 19074,
+          "memMB": 365.8,
+          "cpuPercent": 201.23
+        },
+        {
+          "t": 20076,
+          "memMB": 365.6,
+          "cpuPercent": 204.25
+        },
+        {
+          "t": 21078,
+          "memMB": 367.3,
+          "cpuPercent": 204.87
+        },
+        {
+          "t": 22081,
+          "memMB": 366.9,
+          "cpuPercent": 198.06
+        },
+        {
+          "t": 23081,
+          "memMB": 367.1,
+          "cpuPercent": 206.62
+        },
+        {
+          "t": 24084,
+          "memMB": 366.9,
+          "cpuPercent": 201.28
+        },
+        {
+          "t": 25086,
+          "memMB": 367.9,
+          "cpuPercent": 200.43
+        },
+        {
+          "t": 26092,
+          "memMB": 367.2,
+          "cpuPercent": 204.82
+        },
+        {
+          "t": 27097,
+          "memMB": 368,
+          "cpuPercent": 204.52
+        },
+        {
+          "t": 28098,
+          "memMB": 367.6,
+          "cpuPercent": 202.51
+        },
+        {
+          "t": 29100,
+          "memMB": 367.2,
+          "cpuPercent": 202.77
+        },
+        {
+          "t": 30104,
+          "memMB": 367.9,
+          "cpuPercent": 202.58
+        },
+        {
+          "t": 31109,
+          "memMB": 366.5,
+          "cpuPercent": 140.95
+        }
+      ]
+    },
+    "render": {
+      "summaryFile": "java-spring-render.summary.json",
+      "samples": [
+        {
+          "t": 2029,
+          "memMB": 367.1,
+          "cpuPercent": 207.8
+        },
+        {
           "t": 3031,
-          "memMB": 340.9,
-          "cpuPercent": 203.04
+          "memMB": 367.6,
+          "cpuPercent": 209.03
         },
         {
-          "t": 4034,
-          "memMB": 340.7,
-          "cpuPercent": 202.94
+          "t": 4033,
+          "memMB": 366.4,
+          "cpuPercent": 202.1
         },
         {
-          "t": 5037,
-          "memMB": 340.6,
-          "cpuPercent": 199.39
+          "t": 5034,
+          "memMB": 366.5,
+          "cpuPercent": 208.52
         },
         {
-          "t": 7066,
-          "memMB": 338.8,
-          "cpuPercent": 0.26
+          "t": 6036,
+          "memMB": 367.2,
+          "cpuPercent": 199.67
+        },
+        {
+          "t": 7039,
+          "memMB": 367.3,
+          "cpuPercent": 205.81
+        },
+        {
+          "t": 8040,
+          "memMB": 367.7,
+          "cpuPercent": 209.08
+        },
+        {
+          "t": 9042,
+          "memMB": 367.5,
+          "cpuPercent": 204.77
+        },
+        {
+          "t": 10045,
+          "memMB": 368.2,
+          "cpuPercent": 206.88
+        },
+        {
+          "t": 11048,
+          "memMB": 367.9,
+          "cpuPercent": 204.52
+        },
+        {
+          "t": 12049,
+          "memMB": 367.2,
+          "cpuPercent": 207.98
+        },
+        {
+          "t": 13052,
+          "memMB": 367,
+          "cpuPercent": 200.75
+        },
+        {
+          "t": 14057,
+          "memMB": 368,
+          "cpuPercent": 205.47
+        },
+        {
+          "t": 16057,
+          "memMB": 367.2,
+          "cpuPercent": 202.75
+        },
+        {
+          "t": 16058,
+          "memMB": 367.2,
+          "cpuPercent": 202.75
+        },
+        {
+          "t": 17058,
+          "memMB": 367.6,
+          "cpuPercent": 206.51
+        },
+        {
+          "t": 18061,
+          "memMB": 366.9,
+          "cpuPercent": 205.03
+        },
+        {
+          "t": 19062,
+          "memMB": 367.2,
+          "cpuPercent": 203.88
+        },
+        {
+          "t": 20064,
+          "memMB": 367.3,
+          "cpuPercent": 203.91
+        },
+        {
+          "t": 21071,
+          "memMB": 367.3,
+          "cpuPercent": 202.77
+        },
+        {
+          "t": 22084,
+          "memMB": 366.8,
+          "cpuPercent": 201.87
+        },
+        {
+          "t": 23092,
+          "memMB": 367.3,
+          "cpuPercent": 204.64
+        },
+        {
+          "t": 24102,
+          "memMB": 366.6,
+          "cpuPercent": 202.35
+        },
+        {
+          "t": 25106,
+          "memMB": 367.1,
+          "cpuPercent": 202.22
+        },
+        {
+          "t": 26108,
+          "memMB": 366.6,
+          "cpuPercent": 209.14
+        },
+        {
+          "t": 27111,
+          "memMB": 367,
+          "cpuPercent": 207.64
+        },
+        {
+          "t": 28112,
+          "memMB": 367.7,
+          "cpuPercent": 204.31
+        },
+        {
+          "t": 29117,
+          "memMB": 367.5,
+          "cpuPercent": 201.69
+        },
+        {
+          "t": 30120,
+          "memMB": 367.9,
+          "cpuPercent": 209.44
+        },
+        {
+          "t": 31124,
+          "memMB": 383.4,
+          "cpuPercent": 103.13
+        }
+      ]
+    },
+    "stream": {
+      "summaryFile": "java-spring-stream.summary.json",
+      "samples": [
+        {
+          "t": 2025,
+          "memMB": 388.3,
+          "cpuPercent": 211.42
+        },
+        {
+          "t": 3028,
+          "memMB": 387.8,
+          "cpuPercent": 210.37
+        },
+        {
+          "t": 4033,
+          "memMB": 387.5,
+          "cpuPercent": 209.12
+        },
+        {
+          "t": 6038,
+          "memMB": 387.7,
+          "cpuPercent": 211.09
+        },
+        {
+          "t": 6038,
+          "memMB": 387.7,
+          "cpuPercent": 211.09
+        },
+        {
+          "t": 7039,
+          "memMB": 389,
+          "cpuPercent": 210.99
+        },
+        {
+          "t": 8041,
+          "memMB": 388.6,
+          "cpuPercent": 209.15
+        },
+        {
+          "t": 9042,
+          "memMB": 387.7,
+          "cpuPercent": 210.38
+        },
+        {
+          "t": 10044,
+          "memMB": 389,
+          "cpuPercent": 209.91
+        },
+        {
+          "t": 11045,
+          "memMB": 388,
+          "cpuPercent": 209.59
+        },
+        {
+          "t": 12046,
+          "memMB": 388,
+          "cpuPercent": 209.19
+        },
+        {
+          "t": 13050,
+          "memMB": 388.1,
+          "cpuPercent": 210.54
+        },
+        {
+          "t": 14053,
+          "memMB": 388.3,
+          "cpuPercent": 205.99
+        },
+        {
+          "t": 15056,
+          "memMB": 388,
+          "cpuPercent": 213.52
+        },
+        {
+          "t": 16058,
+          "memMB": 387.5,
+          "cpuPercent": 205.96
+        },
+        {
+          "t": 17060,
+          "memMB": 388.2,
+          "cpuPercent": 209.34
+        },
+        {
+          "t": 18063,
+          "memMB": 387.7,
+          "cpuPercent": 207.05
+        },
+        {
+          "t": 19063,
+          "memMB": 389.3,
+          "cpuPercent": 209.74
+        },
+        {
+          "t": 20066,
+          "memMB": 388.5,
+          "cpuPercent": 208.1
+        },
+        {
+          "t": 21069,
+          "memMB": 388.9,
+          "cpuPercent": 209.68
+        },
+        {
+          "t": 22070,
+          "memMB": 387.7,
+          "cpuPercent": 209.31
+        },
+        {
+          "t": 23074,
+          "memMB": 388,
+          "cpuPercent": 207.48
+        },
+        {
+          "t": 24076,
+          "memMB": 388.8,
+          "cpuPercent": 205.77
+        },
+        {
+          "t": 25079,
+          "memMB": 388.7,
+          "cpuPercent": 207.5
+        },
+        {
+          "t": 26084,
+          "memMB": 387.8,
+          "cpuPercent": 212.73
+        },
+        {
+          "t": 27085,
+          "memMB": 387.4,
+          "cpuPercent": 207.75
+        },
+        {
+          "t": 28088,
+          "memMB": 387.6,
+          "cpuPercent": 203.44
+        },
+        {
+          "t": 29092,
+          "memMB": 388.2,
+          "cpuPercent": 208.43
+        },
+        {
+          "t": 30093,
+          "memMB": 388,
+          "cpuPercent": 205.07
+        },
+        {
+          "t": 31098,
+          "memMB": 392.2,
+          "cpuPercent": 95.46
+        }
+      ]
+    },
+    "fanout": {
+      "summaryFile": "java-spring-fanout.summary.json",
+      "samples": [
+        {
+          "t": 2033,
+          "memMB": 393.6,
+          "cpuPercent": 92.15
+        },
+        {
+          "t": 3036,
+          "memMB": 394.4,
+          "cpuPercent": 97.99
+        },
+        {
+          "t": 4039,
+          "memMB": 394.9,
+          "cpuPercent": 106.24
+        },
+        {
+          "t": 5042,
+          "memMB": 394,
+          "cpuPercent": 106.35
+        },
+        {
+          "t": 6044,
+          "memMB": 394.3,
+          "cpuPercent": 104.98
+        },
+        {
+          "t": 7047,
+          "memMB": 393.8,
+          "cpuPercent": 100.78
+        },
+        {
+          "t": 8054,
+          "memMB": 394.6,
+          "cpuPercent": 88.13
+        },
+        {
+          "t": 9056,
+          "memMB": 394.6,
+          "cpuPercent": 85.23
+        },
+        {
+          "t": 10058,
+          "memMB": 394.6,
+          "cpuPercent": 93.23
+        },
+        {
+          "t": 11060,
+          "memMB": 394,
+          "cpuPercent": 99.48
+        },
+        {
+          "t": 12062,
+          "memMB": 395.1,
+          "cpuPercent": 100.04
+        },
+        {
+          "t": 13065,
+          "memMB": 394,
+          "cpuPercent": 96.5
+        },
+        {
+          "t": 14069,
+          "memMB": 394.9,
+          "cpuPercent": 105.7
+        },
+        {
+          "t": 15070,
+          "memMB": 394.7,
+          "cpuPercent": 93
+        },
+        {
+          "t": 16073,
+          "memMB": 393.9,
+          "cpuPercent": 102.62
+        },
+        {
+          "t": 17073,
+          "memMB": 395.2,
+          "cpuPercent": 89.4
+        },
+        {
+          "t": 18079,
+          "memMB": 393.4,
+          "cpuPercent": 90.07
+        },
+        {
+          "t": 19083,
+          "memMB": 393.6,
+          "cpuPercent": 87.34
+        },
+        {
+          "t": 20087,
+          "memMB": 393.9,
+          "cpuPercent": 94.27
+        },
+        {
+          "t": 21089,
+          "memMB": 394.3,
+          "cpuPercent": 102.5
+        },
+        {
+          "t": 22091,
+          "memMB": 394.8,
+          "cpuPercent": 96.15
+        },
+        {
+          "t": 23093,
+          "memMB": 393.9,
+          "cpuPercent": 75.45
+        },
+        {
+          "t": 24097,
+          "memMB": 393.9,
+          "cpuPercent": 100.59
+        },
+        {
+          "t": 25099,
+          "memMB": 394.1,
+          "cpuPercent": 100.8
+        },
+        {
+          "t": 26102,
+          "memMB": 393.5,
+          "cpuPercent": 105.58
+        },
+        {
+          "t": 27105,
+          "memMB": 394.7,
+          "cpuPercent": 89.49
+        },
+        {
+          "t": 28111,
+          "memMB": 393.8,
+          "cpuPercent": 87.57
+        },
+        {
+          "t": 29117,
+          "memMB": 395.1,
+          "cpuPercent": 87.4
+        },
+        {
+          "t": 30120,
+          "memMB": 394.8,
+          "cpuPercent": 99.89
+        },
+        {
+          "t": 31138,
+          "memMB": 392.4,
+          "cpuPercent": 5.67
         }
       ]
     }

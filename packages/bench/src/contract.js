@@ -21,6 +21,11 @@ async function postJson(baseUrl, path, payload) {
   return { status: res.status, body: await res.json() }
 }
 
+async function getText(baseUrl, path) {
+  const res = await fetch(baseUrl + path)
+  return { status: res.status, body: await res.text() }
+}
+
 export async function verifyContract(baseUrl) {
   const health = await getJson(baseUrl, '/health')
   assert.equal(health.status, 200, '/health status')
@@ -50,4 +55,18 @@ export async function verifyContract(baseUrl) {
   assert.equal(compute.status, 200, '/compute status')
   assert.equal(compute.body.n, 5, '/compute n echo')
   assert.equal(compute.body.digest, chainedSha256('peekaboo', 5), '/compute digest')
+
+  const render = await getText(baseUrl, '/render?rows=3')
+  assert.equal(render.status, 200, '/render status')
+  assert.ok(render.body.includes('<!--rows:3-->'), '/render row marker')
+  assert.ok(render.body.includes('<td>1</td>'), '/render row content')
+
+  const stream = await getText(baseUrl, '/stream?chunks=3')
+  assert.equal(stream.status, 200, '/stream status')
+  assert.equal(stream.body.trim().split('\n').length, 3, '/stream chunk count')
+
+  const fanout = await getJson(baseUrl, '/fanout?tasks=5&delay=1')
+  assert.equal(fanout.status, 200, '/fanout status')
+  assert.equal(fanout.body.tasks, 5, '/fanout tasks echo')
+  assert.equal(fanout.body.sum, 10, '/fanout deterministic sum')
 }

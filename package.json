@@ -7,8 +7,10 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "bench": "node packages/bench/src/cli.js run",
+    "bench:live": "node packages/bench/src/cli.js run --live",
     "contract": "node packages/bench/src/cli.js contract",
     "report": "node packages/report/src/cli.js",
+    "summary": "node packages/report/src/summary.js",
     "dashboard": "pnpm --filter @peekaboo/dashboard dev"
   },
   "devDependencies": {

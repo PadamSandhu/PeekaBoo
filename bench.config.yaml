@@ -31,3 +31,9 @@ scenarios:
     env: { VUS: 50, ITEMS: 1000 }
   - name: compute
     env: { VUS: 25, N: 5000 }
+  - name: render
+    env: { VUS: 50, ROWS: 200 }
+  - name: stream
+    env: { VUS: 25, CHUNKS: 100 }
+  - name: fanout
+    env: { VUS: 25, TASKS: 20, DELAY: 5 }

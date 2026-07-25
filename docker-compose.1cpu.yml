@@ -1,0 +1,22 @@
+# 1-CPU override — a controlled variation of the standard 2-CPU run.
+#
+# Halves every container's CPU cap to 1 and drops Go's GOMAXPROCS to match (Go's
+# runtime is not cgroup-aware, so it must be pinned — exactly as the base file pins
+# it to 2). Rust/Tokio, Node (single event loop), and the JVM all read the cgroup
+# CPU quota and size themselves to 1 core automatically. Memory stays at 512m.
+#
+# Run:
+#   COMPOSE_FILE="docker-compose.yml:docker-compose.1cpu.yml" pnpm bench
+#
+# All four targets get exactly 1 CPU, so the comparison stays fair; this just adds a
+# second hardware point next to the 2-CPU results.
+services:
+  node-fastify:
+    cpus: 1
+  go-gin:
+    cpus: 1
+    environment: ["GOMAXPROCS=1"]
+  rust-axum:
+    cpus: 1
+  java-spring:
+    cpus: 1

@@ -15,7 +15,7 @@ pnpm contract --target go-gin  # checks one target
 
 ## Common rules
 
-- All responses use `Content-Type: application/json`.
+- All responses use `Content-Type: application/json`, **except** `GET /render` (which returns `text/html; charset=utf-8`) and `GET /stream` (which returns a chunked `application/x-ndjson` body). These two are the documented non-JSON endpoints.
 - For `GET` endpoints with numeric query parameters: missing, non-numeric, or negative values fall back to the documented default; `0` is valid; values above the documented maximum are clamped to the maximum.
 - The body size limit for `POST /parse` is **10 MB** on all four servers. Note: integer prices (e.g. `i * 1.5` where `i = 0`) may serialize as `0` or `0.0` depending on the language — both are acceptable.
 
@@ -157,6 +157,75 @@ The benchmark scenario uses `n=5000` (configurable via `N` in `bench.config.yaml
 
 ---
 
+### `GET /render?rows=N`
+
+String-building benchmark. The server assembles an HTML `<table>` of `N` rows using the platform's native string builder (not the JSON encoder) and returns it as `text/html`. This exercises a serialization path distinct from `/json`: raw string concatenation and UTF-8 encoding without a structured encoder.
+
+**Query parameter**
+
+| Param | Type | Default | Maximum |
+|-------|------|---------|---------|
+| `rows` | integer | 50 | 5 000 |
+
+**Response — 200** (`Content-Type: text/html; charset=utf-8`)
+
+```html
+<!doctype html><html><head><title>PeekaBoo</title></head><body><table><tr><td>0</td><td>item-0</td><td>0</td></tr>...</table><!--rows:N--></body></html>
+```
+
+Each row `i` is `<tr><td>{i}</td><td>item-{i}</td><td>{i*1.5}</td></tr>`. The document ends with the marker `<!--rows:N-->`, which the contract checker uses to assert completeness. The float cell (`i*1.5`) may render as `0` or `0.0` across languages — only the integer `id` cell and the row marker are asserted.
+
+The benchmark scenario uses `rows=200` (configurable via `ROWS`).
+
+---
+
+### `GET /stream?chunks=N`
+
+Streaming benchmark. The server writes `N` newline-delimited JSON lines (each ~1 KiB) to the response using **HTTP chunked transfer-encoding**, without buffering the whole body in memory. This exercises the response write path and backpressure — a subsystem no other scenario touches.
+
+**Query parameter**
+
+| Param | Type | Default | Maximum |
+|-------|------|---------|---------|
+| `chunks` | integer | 100 | 10 000 |
+
+**Response — 200** (`Content-Type: application/x-ndjson`, chunked)
+
+```
+{"seq":0,"pad":"xxxx…(1000 chars)"}
+{"seq":1,"pad":"xxxx…(1000 chars)"}
+...
+```
+
+Exactly `chunks` lines, each terminated by `\n`. The contract checker asserts the line count.
+
+The benchmark scenario uses `chunks=100` at 25 VUs (configurable via `CHUNKS`).
+
+---
+
+### `GET /fanout?tasks=M&delay=D`
+
+Async concurrency benchmark. The server launches `M` concurrent subtasks — each sleeps `D` milliseconds (simulating `M` parallel I/O calls with no external service), awaits them all, and returns an aggregate. This measures the platform's async runtime and scheduler: event loop, goroutines, Tokio tasks, or Java virtual threads.
+
+**Query parameters**
+
+| Param | Type | Default | Maximum |
+|-------|------|---------|---------|
+| `tasks` | integer | 10 | 1 000 |
+| `delay` | integer (ms) | 5 | 100 |
+
+**Response — 200**
+
+```json
+{ "tasks": 5, "delay": 1, "sum": 10 }
+```
+
+`sum` is the deterministic reduction `0 + 1 + … + (M-1) = M*(M-1)/2` — each subtask returns its index and the handler sums them, so the result is verifiable regardless of completion order.
+
+The benchmark scenario uses `tasks=20 delay=5` at 25 VUs (configurable via `TASKS`, `DELAY`). `delay` is kept at ≥5 ms to stay above per-platform timer resolution.
+
+---
+
 ## Verification
 
 The contract checker (`packages/bench/src/contract.js`) asserts:
@@ -167,5 +236,8 @@ The contract checker (`packages/bench/src/contract.js`) asserts:
 4. `POST /parse` with a 2-item array returns `{ "count": 2 }`
 5. `POST /parse` with `items` as a string returns `400`
 6. `/compute?n=5` returns the correct digest (computed locally and compared)
+7. `/render?rows=3` returns `200` containing the `<!--rows:3-->` marker and the `<td>1</td>` row cell
+8. `/stream?chunks=3` returns `200` with exactly 3 newline-delimited lines
+9. `/fanout?tasks=5&delay=1` returns `200` with `{ "tasks": 5, "sum": 10 }`
 
-All six assertions must pass before a target participates in benchmarking.
+All nine assertions must pass before a target participates in benchmarking.

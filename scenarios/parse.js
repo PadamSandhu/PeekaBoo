@@ -1,3 +1,7 @@
+// JSON deserialization + body parsing: POSTs an ITEMS-item array to /parse; the server
+// reads, deserializes, and counts it. The payload is built once at init. ITEMS/VUS via env.
+// Real-world: webhook receivers (Stripe/GitHub/Segment), bulk-import & batch-upload APIs,
+// log/metrics/event ingestion pipelines, and mobile offline-sync pushing accumulated data.
 import http from 'k6/http'
 import { check } from 'k6'
 

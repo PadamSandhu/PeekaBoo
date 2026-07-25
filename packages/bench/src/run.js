@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { loadConfig } from './config.js'
-import { composeCreate, composeUp, composeStop, containerLogs, statsSnapshot, startStatsSampler } from './docker.js'
+import { composeCreate, composeUp, composeStop, composeUpProfile, containerLogs, statsSnapshot, startStatsSampler } from './docker.js'
 import { waitForHealth } from './health.js'
 import { verifyContract } from './contract.js'
 import { runK6 } from './k6.js'
@@ -9,7 +9,7 @@ import { collectMeta } from './meta.js'
 
 const only = (list, name) => (name ? list.filter((x) => x.name === name) : list)
 
-export async function runBench({ configPath = 'bench.config.yaml', quick = false, target, scenario } = {}) {
+export async function runBench({ configPath = 'bench.config.yaml', quick = false, target, scenario, live = false } = {}) {
   const config = await loadConfig(configPath, { quick })
   const targets = only(config.targets, target)
   const scenarios = only(config.scenarios, scenario)
@@ -23,6 +23,11 @@ export async function runBench({ configPath = 'bench.config.yaml', quick = false
   console.log(`results -> ${outDir}`)
 
   await composeCreate()
+
+  if (live) {
+    await composeUpProfile('monitoring', 'prometheus', 'grafana')
+    console.log('live metrics -> Grafana http://localhost:3000  (dashboard: "PeekaBoo — k6 load test (live)")')
+  }
 
   for (const t of targets) {
     const result = { target: t.name, port: t.port, coldStartMs: null, idleMemMB: null, error: null, scenarios: {} }
@@ -42,7 +47,7 @@ export async function runBench({ configPath = 'bench.config.yaml', quick = false
         await runK6({ script: s.script, targetName: t.name, env: s.env, duration: config.settings.warmup })
         sampler = startStatsSampler(t.name)
         const summaryFile = `${stamp}/${t.name}-${s.name}.summary.json`
-        await runK6({ script: s.script, targetName: t.name, env: s.env, duration: config.settings.duration, summaryPath: summaryFile })
+        await runK6({ script: s.script, targetName: t.name, env: s.env, duration: config.settings.duration, summaryPath: summaryFile, live })
         sampler.stop()
         result.scenarios[s.name] = { summaryFile: path.basename(summaryFile), samples: sampler.samples }
         sampler = undefined

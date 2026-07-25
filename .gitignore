@@ -1,10 +1,17 @@
 node_modules/
 .turbo/
+.playwright-mcp/
 results/*
 !results/sample/
+!results/published/
+!results/summary.html
+packages/dashboard/dist/
+packages/dashboard/public/data/
 servers/go-gin/server
+servers/go-gin/go-gin
 servers/rust-axum/target/
 servers/java-spring/build/
+servers/java-spring/bin/
 servers/java-spring/.gradle/
 **/.project
 **/.settings/

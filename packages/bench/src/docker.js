@@ -16,6 +16,13 @@ export async function composeStop(service) {
   await exec('docker', ['compose', 'stop', '-t', '5', service])
 }
 
+// Start named services from a compose profile (e.g. the opt-in monitoring stack).
+// Profiled services are inert during composeCreate()/composeUp(), so the default
+// benchmark path never touches them.
+export async function composeUpProfile(profile, ...services) {
+  await exec('docker', ['compose', '--profile', profile, 'up', '-d', ...services])
+}
+
 export async function containerLogs(service) {
   const { stdout, stderr } = await exec('docker', ['compose', 'logs', '--no-color', '--tail', '50', service])
   return stdout + stderr

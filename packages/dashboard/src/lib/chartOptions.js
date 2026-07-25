@@ -27,6 +27,10 @@ const axis = (extra = {}) => ({
   ...extra,
 })
 
+// Value-axis type. Log scale is opt-in (dashboard toggle) and only meaningful for the
+// positive metrics we plot; ECharts drops non-positive points on a log axis.
+const valueType = (log) => (log ? 'log' : 'value')
+
 export function okTargets(run, enabled = null) {
   return run.targets.filter((t) => !t.error && (!enabled || enabled.includes(t.name)))
 }
@@ -35,14 +39,26 @@ export function scenarioNames(run, enabled = null) {
   return [...new Set(okTargets(run, enabled).flatMap((t) => Object.keys(t.scenarios)))]
 }
 
-export function metricBars(run, metricKey, enabled = null) {
+// Rank a target for high→low bar ordering. With a scenario, rank by that scenario's value;
+// otherwise by the summed value across scenarios (a value-based "overall" order).
+function targetRank(t, metricKey, scenario) {
+  const pick = METRICS[metricKey].pick
+  if (scenario) return pick(t.scenarios[scenario]) ?? -Infinity
+  return Object.values(t.scenarios).reduce((sum, s) => sum + (pick(s) ?? 0), 0)
+}
+
+function sortByMetric(targets, metricKey, scenario = null) {
+  return [...targets].sort((a, b) => targetRank(b, metricKey, scenario) - targetRank(a, metricKey, scenario))
+}
+
+export function metricBars(run, metricKey, enabled = null, log = false) {
   const metric = METRICS[metricKey]
-  const targets = okTargets(run, enabled)
+  const targets = sortByMetric(okTargets(run, enabled), metricKey)
   const scenarios = scenarioNames(run, enabled)
   return {
     ...BASE,
     xAxis: { type: 'category', data: scenarios, ...axis() },
-    yAxis: { type: 'value', name: metric.label, ...axis() },
+    yAxis: { type: valueType(log), name: metric.label, ...axis() },
     series: targets.map((t, i) => ({
       name: t.name,
       type: 'bar',
@@ -52,13 +68,13 @@ export function metricBars(run, metricKey, enabled = null) {
   }
 }
 
-export function scenarioTargetBars(run, scenario, metricKey, enabled = null) {
+export function scenarioTargetBars(run, scenario, metricKey, enabled = null, log = false) {
   const metric = METRICS[metricKey]
-  const targets = okTargets(run, enabled)
+  const targets = sortByMetric(okTargets(run, enabled), metricKey, scenario)
   return {
     ...BASE,
     xAxis: { type: 'category', data: [scenario], ...axis() },
-    yAxis: { type: 'value', name: metric.label, ...axis() },
+    yAxis: { type: valueType(log), name: metric.label, ...axis() },
     series: targets.map((t, i) => ({
       name: t.name,
       type: 'bar',
@@ -68,12 +84,12 @@ export function scenarioTargetBars(run, scenario, metricKey, enabled = null) {
   }
 }
 
-export function memoryLines(run, scenario, enabled = null) {
+export function memoryLines(run, scenario, enabled = null, log = false) {
   const targets = okTargets(run, enabled)
   return {
     ...BASE,
     xAxis: { type: 'value', name: 'seconds into run', ...axis() },
-    yAxis: { type: 'value', name: 'MB', ...axis() },
+    yAxis: { type: valueType(log), name: 'MB', ...axis() },
     series: targets.map((t, i) => ({
       name: t.name,
       type: 'line',
@@ -85,14 +101,16 @@ export function memoryLines(run, scenario, enabled = null) {
   }
 }
 
-export function coldStartBars(run, enabled = null) {
-  const targets = okTargets(run, enabled)
+export function coldStartBars(run, enabled = null, log = false) {
+  const targets = [...okTargets(run, enabled)].sort(
+    (a, b) => (b.coldStartMs ?? -Infinity) - (a.coldStartMs ?? -Infinity)
+  )
   return {
     ...BASE,
     xAxis: { type: 'category', data: targets.map((t) => t.name), ...axis() },
     yAxis: [
-      { type: 'value', name: 'cold start (ms)', ...axis() },
-      { type: 'value', name: 'idle mem (MB)', ...axis({ splitLine: { show: false } }) },
+      { type: valueType(log), name: 'cold start (ms)', ...axis() },
+      { type: valueType(log), name: 'idle mem (MB)', ...axis({ splitLine: { show: false } }) },
     ],
     series: [
       { name: 'cold start (ms)', type: 'bar', data: targets.map((t) => t.coldStartMs) },
@@ -101,13 +119,13 @@ export function coldStartBars(run, enabled = null) {
   }
 }
 
-export function compareBars(runA, runB, metricKey, enabled = null) {
+export function compareBars(runA, runB, metricKey, enabled = null, log = false) {
   const metric = METRICS[metricKey]
   const scenarios = [...new Set([...scenarioNames(runA, enabled), ...scenarioNames(runB, enabled)])]
   const names = [...new Set([...okTargets(runA, enabled), ...okTargets(runB, enabled)].map((t) => t.name))]
   const series = []
   for (const [run, tag] of [[runA, 'A'], [runB, 'B']]) {
-    okTargets(run, enabled).forEach((t) => {
+    sortByMetric(okTargets(run, enabled), metricKey).forEach((t) => {
       series.push({
         name: `${t.name} (${tag})`,
         type: 'bar',
@@ -119,7 +137,7 @@ export function compareBars(runA, runB, metricKey, enabled = null) {
   return {
     ...BASE,
     xAxis: { type: 'category', data: scenarios, ...axis() },
-    yAxis: { type: 'value', name: metric.label, ...axis() },
+    yAxis: { type: valueType(log), name: metric.label, ...axis() },
     series,
   }
 }
@@ -138,7 +156,7 @@ export function deltaRows(runA, runB, metricKey) {
       rows.push({ target: a.name, scenario, a: va, b: vb, deltaPct: ((vb - va) / va) * 100 })
     }
   }
-  return rows
+  return rows.sort((x, y) => y.deltaPct - x.deltaPct)
 }
 
 export function headline(run) {

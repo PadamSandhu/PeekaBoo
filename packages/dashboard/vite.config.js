@@ -40,4 +40,5 @@ function resultsApi() {
   }
 }
 
-export default defineConfig({ plugins: [react(), resultsApi()] })
+// `base` is '/' for local dev/preview; CI sets PAGES_BASE=/PeekaBoo/ for the project page.
+export default defineConfig({ base: process.env.PAGES_BASE ?? '/', plugins: [react(), resultsApi()] })

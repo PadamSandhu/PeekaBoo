@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-07-25T00:21:40.175Z",
+  "quick": false,
+  "machine": {
+    "platform": "darwin 24.6.0",
+    "arch": "arm64",
+    "cpus": 14,
+    "cpuModel": "Apple M4 Max",
+    "totalMemGB": 36
+  },
+  "dockerVersion": "Docker version 29.6.1, build 8900f1d330",
+  "settings": {
+    "warmup": "15s",
+    "duration": "30s"
+  },
+  "note": "2 CPU cap · BEFORE the Rust fairness fixes",
+  "cpuLimit": 2
+}

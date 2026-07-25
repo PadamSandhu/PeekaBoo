@@ -17,6 +17,9 @@ export async function svgToPng(svg, outPath) {
 
 function barsByScenario(agg, title, yLabel, pick) {
   const scenarioNames = [...new Set(agg.targets.flatMap((t) => Object.keys(t.scenarios)))]
+  // Order frameworks high→low by their summed value across scenarios.
+  const rank = (t) => Object.values(t.scenarios).reduce((sum, s) => sum + (pick(s) ?? 0), 0)
+  const targets = [...agg.targets].sort((a, b) => rank(b) - rank(a))
   return {
     title: { text: title, left: 'center' },
     tooltip: {},
@@ -24,7 +27,7 @@ function barsByScenario(agg, title, yLabel, pick) {
     grid: { left: 70, right: 30, bottom: 60 },
     xAxis: { type: 'category', data: scenarioNames },
     yAxis: { type: 'value', name: yLabel },
-    series: agg.targets.map((t, i) => ({
+    series: targets.map((t, i) => ({
       name: t.name,
       type: 'bar',
       itemStyle: { color: colorOf(t.name, i) },
@@ -41,20 +44,49 @@ export function latencyChart(agg, percentile) {
   return barsByScenario(agg, `Latency ${percentile} by scenario`, 'ms', (s) => s?.[percentile])
 }
 
+// One scenario, all frameworks — bars sorted fastest→slowest on a linear scale. A single
+// scenario's values share a magnitude, so no log-scale is needed (unlike the grouped charts,
+// where ping's ~200k dwarfs parse's ~1k).
+export function scenarioChart(agg, scenarioName) {
+  const targets = [...agg.targets]
+    .filter((t) => t.scenarios[scenarioName]?.rps != null)
+    .sort((a, b) => (b.scenarios[scenarioName].rps ?? 0) - (a.scenarios[scenarioName].rps ?? 0))
+  return {
+    title: { text: `${scenarioName} — throughput (req/s)`, left: 'center' },
+    tooltip: {},
+    grid: { left: 80, right: 40, top: 60, bottom: 30 },
+    xAxis: { type: 'category', data: targets.map((t) => t.name) },
+    yAxis: { type: 'value', name: 'requests/sec' },
+    series: [
+      {
+        type: 'bar',
+        barMaxWidth: 96,
+        label: { show: true, position: 'top', formatter: (p) => p.value.toLocaleString('en-US') },
+        data: targets.map((t, i) => ({
+          value: Math.round(t.scenarios[scenarioName].rps),
+          itemStyle: { color: colorOf(t.name, i) },
+        })),
+      },
+    ],
+  }
+}
+
 export function startupChart(agg) {
+  // Order frameworks high→low by cold-start time.
+  const targets = [...agg.targets].sort((a, b) => (b.coldStartMs ?? 0) - (a.coldStartMs ?? 0))
   return {
     title: { text: 'Cold start & idle memory', left: 'center' },
     tooltip: {},
     legend: { bottom: 0 },
     grid: { left: 70, right: 70, bottom: 60 },
-    xAxis: { type: 'category', data: agg.targets.map((t) => t.name) },
+    xAxis: { type: 'category', data: targets.map((t) => t.name) },
     yAxis: [
       { type: 'value', name: 'cold start (ms)' },
       { type: 'value', name: 'idle mem (MB)' },
     ],
     series: [
-      { name: 'cold start (ms)', type: 'bar', data: agg.targets.map((t) => t.coldStartMs ?? 0) },
-      { name: 'idle mem (MB)', type: 'bar', yAxisIndex: 1, data: agg.targets.map((t) => t.idleMemMB ?? 0) },
+      { name: 'cold start (ms)', type: 'bar', data: targets.map((t) => t.coldStartMs ?? 0) },
+      { name: 'idle mem (MB)', type: 'bar', yAxisIndex: 1, data: targets.map((t) => t.idleMemMB ?? 0) },
     ],
   }
 }

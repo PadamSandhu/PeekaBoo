@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-07-13T15:50:21.232Z",
-  "quick": true,
+  "startedAt": "2026-07-25T00:52:56.475Z",
+  "quick": false,
   "machine": {
     "platform": "darwin 24.6.0",
     "arch": "arm64",
@@ -10,8 +10,8 @@
   },
   "dockerVersion": "Docker version 29.6.1, build 8900f1d330",
   "settings": {
-    "warmup": "3s",
-    "duration": "5s"
+    "warmup": "15s",
+    "duration": "30s"
   },
   "note": "On macOS, Docker runs in a VM: absolute numbers are lower than Linux bare metal, but the comparison across languages remains fair."
 }

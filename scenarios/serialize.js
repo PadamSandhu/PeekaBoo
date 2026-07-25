@@ -1,3 +1,7 @@
+// JSON serialization: GET /json?items=N makes the server build an N-item array and
+// encode it to JSON. Stresses the JSON encoder and allocation. ITEMS/VUS via env.
+// Real-world: list/search/feed endpoints and public REST/GraphQL APIs, data-export &
+// reporting responses, autocomplete results, and BI/dashboard backends shipping big arrays.
 import http from 'k6/http'
 import { check } from 'k6'
 

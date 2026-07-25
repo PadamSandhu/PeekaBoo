@@ -63,6 +63,9 @@ select {
   border-radius: 8px; padding: 6px 10px; font-size: 13px;
 }
 
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--accent); cursor: pointer; }
+
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
 .card h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
@@ -90,3 +93,19 @@ table.delta th:first-child, table.delta td:first-child,
 table.delta th:nth-child(2), table.delta td:nth-child(2) { text-align: left; }
 td.up { color: #3fb950; }
 td.down { color: #f85149; }
+
+.table-actions { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.table-actions button {
+  font-size: 12px; background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; cursor: pointer;
+}
+.table-actions button:hover { color: var(--text); border-color: var(--accent); }
+
+/* Narrow screens: collapse the fixed sidebar above the content. */
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { border-right: none; border-bottom: 1px solid var(--border); }
+  main { padding: 16px; max-width: none; }
+  .runs { flex-flow: row wrap; }
+  .runs li { flex: 1 1 220px; }
+}
