@@ -5,14 +5,18 @@ export { LANG_COLORS }
 
 export function renderSVG(option, { width = 900, height = 500 } = {}) {
   const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width, height })
-  chart.setOption({ animation: false, ...option })
+  // Opaque white background so the (dark) axis text stays readable when GitHub renders
+  // the README in dark mode — a transparent background would show dark-on-dark.
+  chart.setOption({ animation: false, backgroundColor: '#ffffff', ...option })
   const svg = chart.renderToSVGString()
   chart.dispose()
   return svg
 }
 
 export async function svgToPng(svg, outPath) {
-  await sharp(Buffer.from(svg), { density: 150 }).png().toFile(outPath)
+  // flatten() composites over opaque white and drops the alpha channel entirely, so the
+  // PNG has no transparency at all — readable on GitHub's dark theme, no translucent edges.
+  await sharp(Buffer.from(svg), { density: 150 }).flatten({ background: '#ffffff' }).png().toFile(outPath)
 }
 
 function barsByScenario(agg, title, yLabel, pick) {

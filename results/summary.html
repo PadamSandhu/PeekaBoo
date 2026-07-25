@@ -46,7 +46,7 @@
 <h2>1 · What the fairness fixes did (2 CPU)</h2>
 <p>Rust was the only target carrying two accidental handicaps. <strong>R1</strong> — enabling the <code>sha2</code> <code>asm</code> feature switched <code>compute</code> from a software SHA fallback to the CPU's hardware SHA instructions (which Go and Java already used). <strong>R2</strong> — a <code>mimalloc</code> global allocator replaced musl libc's slow <code>malloc</code> (Rust is the only musl target), lifting every allocation-heavy scenario. <strong>R3</strong> — Tokio was verified to already run one worker per CPU; no change. Nothing about the other three servers changed.</p>
 <figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M70 420.5L830 420.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr0-cls-0"></path>
 <path d="M70 360.5L830 360.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr0-cls-0"></path>
 <path d="M70 300.5L830 300.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr0-cls-0"></path>
@@ -129,7 +129,7 @@ fill:rgba(205,205,205,1);
 <h2>2 · Framework comparison (2 CPU)</h2>
 <p>One chart per scenario, four frameworks, sorted fastest→slowest. Each workload stresses a different subsystem.</p>
 <h3>ping</h3><p class="desc">Minimal handler — raw routing + JSON-encode overhead.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr1-cls-4"></path>
 <path d="M80 356.5L820 356.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr1-cls-4"></path>
 <path d="M80 282.5L820 282.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr1-cls-4"></path>
@@ -189,7 +189,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>serialize</h3><p class="desc">Encode a 1,000-item array to JSON.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr2-cls-9"></path>
 <path d="M80 368.5L820 368.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr2-cls-9"></path>
 <path d="M80 306.5L820 306.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr2-cls-9"></path>
@@ -251,7 +251,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>parse</h3><p class="desc">Deserialize + count a 1,000-item JSON body (allocation-heavy).</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr3-cls-14"></path>
 <path d="M80 377.5L820 377.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr3-cls-14"></path>
 <path d="M80 324.5L820 324.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr3-cls-14"></path>
@@ -315,7 +315,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>compute</h3><p class="desc">5,000 chained SHA-256 hashes — CPU-bound (Node is single-core by design).</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr4-cls-19"></path>
 <path d="M80 356.5L820 356.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr4-cls-19"></path>
 <path d="M80 282.5L820 282.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr4-cls-19"></path>
@@ -375,7 +375,7 @@ fill:rgba(114,176,108,1);
 </style>
 </svg></figure>
 <h3>render</h3><p class="desc">Build a 200-row HTML table via string building.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr5-cls-24"></path>
 <path d="M80 337.5L820 337.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr5-cls-24"></path>
 <path d="M80 245.5L820 245.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr5-cls-24"></path>
@@ -433,7 +433,7 @@ fill:rgba(114,176,108,1);
 </style>
 </svg></figure>
 <h3>stream</h3><p class="desc">Flush 100 × ~1 KiB chunks without buffering.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr6-cls-29"></path>
 <path d="M80 356.5L820 356.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr6-cls-29"></path>
 <path d="M80 282.5L820 282.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr6-cls-29"></path>
@@ -493,7 +493,7 @@ fill:rgba(114,176,108,1);
 </style>
 </svg></figure>
 <h3>fanout</h3><p class="desc">20 concurrent 5 ms async tasks awaited together.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr7-cls-34"></path>
 <path d="M80 377.5L820 377.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr7-cls-34"></path>
 <path d="M80 324.5L820 324.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr7-cls-34"></path>
@@ -557,7 +557,7 @@ fill:rgba(244,181,145,1);
 </style>
 </svg></figure>
 <figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M60 400.5L800 400.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr8-cls-39"></path>
 <path d="M60 332.5L800 332.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr8-cls-39"></path>
 <path d="M60 264.5L800 264.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr8-cls-39"></path>
@@ -638,7 +638,7 @@ fill:rgba(0,0,0,0);
 <h2>3 · Scaling to 1 CPU</h2>
 <p>The same load re-run with every container capped at <strong>1 CPU</strong> (and Go's <code>GOMAXPROCS</code> dropped to 1 to match). The ratio below is throughput at 2 CPU ÷ 1 CPU: near <strong>1.0</strong> means a workload gets no benefit from the second core (e.g. Node's single-event-loop <code>compute</code>, or the sleep-bound <code>fanout</code>), while <strong>~2.0</strong> means near-linear scaling on the parallel workloads.</p>
 <figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M60 400.5L830 400.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr9-cls-43"></path>
 <path d="M60 353.5L830 353.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr9-cls-43"></path>
 <path d="M60 307.5L830 307.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr9-cls-43"></path>
@@ -746,7 +746,7 @@ fill:rgba(0,0,0,0);
 </svg></figure>
 <h3>Per-scenario throughput at 1 CPU</h3>
 <h3>ping</h3><p class="desc">Minimal handler — raw routing + JSON-encode overhead.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr10-cls-49"></path>
 <path d="M80 368.5L820 368.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr10-cls-49"></path>
 <path d="M80 306.5L820 306.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr10-cls-49"></path>
@@ -808,7 +808,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>serialize</h3><p class="desc">Encode a 1,000-item array to JSON.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr11-cls-54"></path>
 <path d="M80 368.5L820 368.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr11-cls-54"></path>
 <path d="M80 306.5L820 306.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr11-cls-54"></path>
@@ -870,7 +870,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>parse</h3><p class="desc">Deserialize + count a 1,000-item JSON body (allocation-heavy).</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr12-cls-59"></path>
 <path d="M80 368.5L820 368.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr12-cls-59"></path>
 <path d="M80 306.5L820 306.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr12-cls-59"></path>
@@ -932,7 +932,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>compute</h3><p class="desc">5,000 chained SHA-256 hashes — CPU-bound (Node is single-core by design).</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr13-cls-64"></path>
 <path d="M80 356.5L820 356.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr13-cls-64"></path>
 <path d="M80 282.5L820 282.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr13-cls-64"></path>
@@ -992,7 +992,7 @@ fill:rgba(114,176,108,1);
 </style>
 </svg></figure>
 <h3>render</h3><p class="desc">Build a 200-row HTML table via string building.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr14-cls-69"></path>
 <path d="M80 356.5L820 356.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr14-cls-69"></path>
 <path d="M80 282.5L820 282.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr14-cls-69"></path>
@@ -1052,7 +1052,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>stream</h3><p class="desc">Flush 100 × ~1 KiB chunks without buffering.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr15-cls-74"></path>
 <path d="M80 356.5L820 356.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr15-cls-74"></path>
 <path d="M80 282.5L820 282.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr15-cls-74"></path>
@@ -1112,7 +1112,7 @@ fill:rgba(255,167,35,1);
 </style>
 </svg></figure>
 <h3>fanout</h3><p class="desc">20 concurrent 5 ms async tasks awaited together.</p><figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M80 430.5L820 430.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr16-cls-79"></path>
 <path d="M80 377.5L820 377.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr16-cls-79"></path>
 <path d="M80 324.5L820 324.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr16-cls-79"></path>
@@ -1176,7 +1176,7 @@ fill:rgba(244,181,145,1);
 </style>
 </svg></figure>
 <figure><svg width="860" height="460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 860 460">
-<rect width="860" height="460" x="0" y="0" fill="none"></rect>
+<rect width="860" height="460" x="0" y="0" fill="#ffffff"></rect>
 <path d="M60 400.5L800 400.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr17-cls-84"></path>
 <path d="M60 343.5L800 343.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr17-cls-84"></path>
 <path d="M60 286.5L800 286.5" fill="none" pointer-events="visible" stroke="#E0E6F1" class="zr17-cls-84"></path>
