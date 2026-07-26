@@ -1,0 +1,12 @@
+# 8-CPU override — see docker-compose.1cpu.yml for the rationale.
+# Run: COMPOSE_FILE="docker-compose.yml:docker-compose.8cpu.yml" pnpm bench
+services:
+  node-fastify:
+    cpus: 8
+  go-gin:
+    cpus: 8
+    environment: ["GOMAXPROCS=8"]
+  rust-axum:
+    cpus: 8
+  java-spring:
+    cpus: 8

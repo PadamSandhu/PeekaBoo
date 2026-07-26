@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-07-25T22:48:11.410Z",
+  "quick": false,
+  "machine": {
+    "platform": "darwin 24.6.0",
+    "arch": "arm64",
+    "cpus": 14,
+    "cpuModel": "Apple M4 Max",
+    "totalMemGB": 36
+  },
+  "dockerVersion": "Docker version 29.6.1, build 8900f1d330",
+  "settings": {
+    "warmup": "15s",
+    "duration": "30s"
+  },
+  "note": "4 CPU cap (docker-compose.4cpu.yml) · after fixes",
+  "cpuLimit": 4
+}

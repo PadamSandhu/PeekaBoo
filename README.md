@@ -40,15 +40,17 @@ pnpm contract --target node-fastify         # contract check for one target
 pnpm report results/2024-01-15T10-30-00     # report from a specific run dir
 ```
 
-### 1-CPU variant
+### CPU-cap variants (1 / 4 / 8)
 
-Re-run the whole suite with every container capped to a single CPU (Go's `GOMAXPROCS` is dropped to 1 to match) by layering the override file:
+Re-run the whole suite with every container capped to a different CPU budget (Go's `GOMAXPROCS` is matched each time) by layering an override file:
 
 ```bash
-COMPOSE_FILE="docker-compose.yml:docker-compose.1cpu.yml" pnpm bench
+COMPOSE_FILE="docker-compose.yml:docker-compose.1cpu.yml" pnpm bench   # 1 CPU
+COMPOSE_FILE="docker-compose.yml:docker-compose.4cpu.yml" pnpm bench   # 4 CPU
+COMPOSE_FILE="docker-compose.yml:docker-compose.8cpu.yml" pnpm bench   # 8 CPU
 ```
 
-All four targets get exactly 1 CPU, so the comparison stays fair — it just adds a second hardware point next to the default 2-CPU results.
+All four targets get the same cap, so the comparison stays fair — it just adds hardware points next to the default 2-CPU results. `pnpm summary` turns these into a 1→8 scaling study (below).
 
 ## Endpoints at a glance
 
@@ -191,7 +193,7 @@ Launch 20 concurrent 5 ms async tasks and await them all — the event loop / go
 
 ## Full summary (all runs on one page)
 
-`pnpm summary` aggregates every committed run into one self-contained page — [`results/summary.html`](results/summary.html) — covering the machine spec, the Rust fairness-fix before/after, the per-scenario framework comparison, and a 2-CPU-vs-1-CPU scaling study (how much each framework gains from a second core).
+`pnpm summary` aggregates every committed run into one self-contained page — [`results/summary.html`](results/summary.html) — covering the machine spec, the Rust fairness-fix before/after, the per-scenario framework comparison, and a **1→8 CPU scaling study** (throughput-vs-cores curves: Node stays flat, the others climb).
 
 ```bash
 pnpm summary   # regenerate results/summary.html from results/sample + results/published/
@@ -222,5 +224,5 @@ PeekaBoo/
 ├── .github/workflows/  GitHub Pages deploy (build-only, no benchmarks)
 ├── bench.config.yaml   Targets, scenarios, timing settings
 ├── docker-compose.yml  Service definitions with pinned resource limits
-└── docker-compose.1cpu.yml  Override to run every target under a 1-CPU cap
+└── docker-compose.{1,4,8}cpu.yml  Overrides to run every target under a 1/4/8-CPU cap
 ```

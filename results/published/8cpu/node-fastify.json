@@ -1,0 +1,1089 @@
+{
+  "target": "node-fastify",
+  "port": 3001,
+  "coldStartMs": 335,
+  "idleMemMB": 30.25,
+  "error": null,
+  "scenarios": {
+    "ping": {
+      "summaryFile": "node-fastify-ping.summary.json",
+      "samples": [
+        {
+          "t": 2023,
+          "memMB": 32.81,
+          "cpuPercent": 91.74
+        },
+        {
+          "t": 3024,
+          "memMB": 32.93,
+          "cpuPercent": 93.68
+        },
+        {
+          "t": 4026,
+          "memMB": 33.2,
+          "cpuPercent": 95.52
+        },
+        {
+          "t": 6032,
+          "memMB": 33.14,
+          "cpuPercent": 95.69
+        },
+        {
+          "t": 6032,
+          "memMB": 33.14,
+          "cpuPercent": 95.69
+        },
+        {
+          "t": 7033,
+          "memMB": 33.07,
+          "cpuPercent": 96.69
+        },
+        {
+          "t": 8034,
+          "memMB": 33.17,
+          "cpuPercent": 95.56
+        },
+        {
+          "t": 9036,
+          "memMB": 33.12,
+          "cpuPercent": 96.96
+        },
+        {
+          "t": 10037,
+          "memMB": 33.16,
+          "cpuPercent": 96.3
+        },
+        {
+          "t": 11051,
+          "memMB": 33.38,
+          "cpuPercent": 96.08
+        },
+        {
+          "t": 13049,
+          "memMB": 33.35,
+          "cpuPercent": 97.14
+        },
+        {
+          "t": 14052,
+          "memMB": 33.21,
+          "cpuPercent": 96.6
+        },
+        {
+          "t": 14053,
+          "memMB": 33.21,
+          "cpuPercent": 96.6
+        },
+        {
+          "t": 15055,
+          "memMB": 33.6,
+          "cpuPercent": 96.85
+        },
+        {
+          "t": 16057,
+          "memMB": 33.71,
+          "cpuPercent": 97.7
+        },
+        {
+          "t": 17059,
+          "memMB": 33.81,
+          "cpuPercent": 96.87
+        },
+        {
+          "t": 18061,
+          "memMB": 33.64,
+          "cpuPercent": 96.94
+        },
+        {
+          "t": 19063,
+          "memMB": 34.15,
+          "cpuPercent": 97.42
+        },
+        {
+          "t": 20064,
+          "memMB": 33.65,
+          "cpuPercent": 96.59
+        },
+        {
+          "t": 21067,
+          "memMB": 33.95,
+          "cpuPercent": 97.87
+        },
+        {
+          "t": 22069,
+          "memMB": 33.71,
+          "cpuPercent": 96.16
+        },
+        {
+          "t": 23072,
+          "memMB": 33.75,
+          "cpuPercent": 98.12
+        },
+        {
+          "t": 24073,
+          "memMB": 34.09,
+          "cpuPercent": 97.7
+        },
+        {
+          "t": 25073,
+          "memMB": 33.71,
+          "cpuPercent": 97.43
+        },
+        {
+          "t": 26077,
+          "memMB": 33.98,
+          "cpuPercent": 97.68
+        },
+        {
+          "t": 27080,
+          "memMB": 33.59,
+          "cpuPercent": 96.9
+        },
+        {
+          "t": 28081,
+          "memMB": 33.98,
+          "cpuPercent": 97.68
+        },
+        {
+          "t": 29083,
+          "memMB": 33.83,
+          "cpuPercent": 97.92
+        },
+        {
+          "t": 30084,
+          "memMB": 34.05,
+          "cpuPercent": 97.74
+        },
+        {
+          "t": 31086,
+          "memMB": 35.99,
+          "cpuPercent": 15.73
+        }
+      ]
+    },
+    "serialize": {
+      "summaryFile": "node-fastify-serialize.summary.json",
+      "samples": [
+        {
+          "t": 2019,
+          "memMB": 42.23,
+          "cpuPercent": 100.61
+        },
+        {
+          "t": 4024,
+          "memMB": 41.85,
+          "cpuPercent": 102.31
+        },
+        {
+          "t": 5026,
+          "memMB": 41.35,
+          "cpuPercent": 100.05
+        },
+        {
+          "t": 6031,
+          "memMB": 41.91,
+          "cpuPercent": 100.69
+        },
+        {
+          "t": 6031,
+          "memMB": 41.91,
+          "cpuPercent": 100.69
+        },
+        {
+          "t": 8034,
+          "memMB": 41.57,
+          "cpuPercent": 100.99
+        },
+        {
+          "t": 8034,
+          "memMB": 41.57,
+          "cpuPercent": 100.99
+        },
+        {
+          "t": 9037,
+          "memMB": 41.11,
+          "cpuPercent": 101.62
+        },
+        {
+          "t": 10037,
+          "memMB": 41.78,
+          "cpuPercent": 101.15
+        },
+        {
+          "t": 11038,
+          "memMB": 41.47,
+          "cpuPercent": 101.31
+        },
+        {
+          "t": 12039,
+          "memMB": 41.63,
+          "cpuPercent": 100.96
+        },
+        {
+          "t": 14044,
+          "memMB": 41.22,
+          "cpuPercent": 100.62
+        },
+        {
+          "t": 14045,
+          "memMB": 41.22,
+          "cpuPercent": 100.62
+        },
+        {
+          "t": 15045,
+          "memMB": 41.43,
+          "cpuPercent": 100.76
+        },
+        {
+          "t": 16046,
+          "memMB": 41.25,
+          "cpuPercent": 100.91
+        },
+        {
+          "t": 17048,
+          "memMB": 41.29,
+          "cpuPercent": 100.68
+        },
+        {
+          "t": 18051,
+          "memMB": 42.13,
+          "cpuPercent": 99.47
+        },
+        {
+          "t": 19055,
+          "memMB": 41.39,
+          "cpuPercent": 100.54
+        },
+        {
+          "t": 20056,
+          "memMB": 41.84,
+          "cpuPercent": 100.52
+        },
+        {
+          "t": 21059,
+          "memMB": 42.14,
+          "cpuPercent": 100.19
+        },
+        {
+          "t": 22060,
+          "memMB": 41.85,
+          "cpuPercent": 101.71
+        },
+        {
+          "t": 23062,
+          "memMB": 41.55,
+          "cpuPercent": 99.18
+        },
+        {
+          "t": 24064,
+          "memMB": 41.5,
+          "cpuPercent": 100.75
+        },
+        {
+          "t": 25066,
+          "memMB": 41.22,
+          "cpuPercent": 101.56
+        },
+        {
+          "t": 26068,
+          "memMB": 41.76,
+          "cpuPercent": 100.76
+        },
+        {
+          "t": 27070,
+          "memMB": 41.76,
+          "cpuPercent": 100.1
+        },
+        {
+          "t": 28073,
+          "memMB": 42.61,
+          "cpuPercent": 100.52
+        },
+        {
+          "t": 29077,
+          "memMB": 41.29,
+          "cpuPercent": 100.79
+        },
+        {
+          "t": 30077,
+          "memMB": 42.32,
+          "cpuPercent": 100.84
+        },
+        {
+          "t": 31081,
+          "memMB": 65.09,
+          "cpuPercent": 79.13
+        }
+      ]
+    },
+    "parse": {
+      "summaryFile": "node-fastify-parse.summary.json",
+      "samples": [
+        {
+          "t": 2024,
+          "memMB": 66.18,
+          "cpuPercent": 135.01
+        },
+        {
+          "t": 4031,
+          "memMB": 66.41,
+          "cpuPercent": 135.12
+        },
+        {
+          "t": 4031,
+          "memMB": 66.41,
+          "cpuPercent": 135.12
+        },
+        {
+          "t": 5032,
+          "memMB": 67.12,
+          "cpuPercent": 135.84
+        },
+        {
+          "t": 6034,
+          "memMB": 66.56,
+          "cpuPercent": 134.43
+        },
+        {
+          "t": 7035,
+          "memMB": 67.22,
+          "cpuPercent": 135.34
+        },
+        {
+          "t": 8036,
+          "memMB": 66.87,
+          "cpuPercent": 134.16
+        },
+        {
+          "t": 9038,
+          "memMB": 66.83,
+          "cpuPercent": 135.04
+        },
+        {
+          "t": 10040,
+          "memMB": 67.32,
+          "cpuPercent": 134.48
+        },
+        {
+          "t": 11041,
+          "memMB": 66.65,
+          "cpuPercent": 136.36
+        },
+        {
+          "t": 12044,
+          "memMB": 66.33,
+          "cpuPercent": 135.57
+        },
+        {
+          "t": 13045,
+          "memMB": 66.46,
+          "cpuPercent": 133.76
+        },
+        {
+          "t": 14048,
+          "memMB": 66.56,
+          "cpuPercent": 133.15
+        },
+        {
+          "t": 15050,
+          "memMB": 66.64,
+          "cpuPercent": 135.73
+        },
+        {
+          "t": 16052,
+          "memMB": 66.45,
+          "cpuPercent": 135.66
+        },
+        {
+          "t": 17052,
+          "memMB": 66.85,
+          "cpuPercent": 134.94
+        },
+        {
+          "t": 18053,
+          "memMB": 66.31,
+          "cpuPercent": 134.15
+        },
+        {
+          "t": 19053,
+          "memMB": 66.83,
+          "cpuPercent": 135.73
+        },
+        {
+          "t": 20055,
+          "memMB": 67.5,
+          "cpuPercent": 135.5
+        },
+        {
+          "t": 21058,
+          "memMB": 66.35,
+          "cpuPercent": 135.05
+        },
+        {
+          "t": 22061,
+          "memMB": 66.49,
+          "cpuPercent": 135.08
+        },
+        {
+          "t": 23063,
+          "memMB": 66.5,
+          "cpuPercent": 135.33
+        },
+        {
+          "t": 24063,
+          "memMB": 66.34,
+          "cpuPercent": 135.49
+        },
+        {
+          "t": 25065,
+          "memMB": 66.09,
+          "cpuPercent": 135.75
+        },
+        {
+          "t": 26065,
+          "memMB": 66.71,
+          "cpuPercent": 135.06
+        },
+        {
+          "t": 27070,
+          "memMB": 66.62,
+          "cpuPercent": 135.89
+        },
+        {
+          "t": 28071,
+          "memMB": 66.04,
+          "cpuPercent": 134.7
+        },
+        {
+          "t": 29073,
+          "memMB": 67.08,
+          "cpuPercent": 133.92
+        },
+        {
+          "t": 30074,
+          "memMB": 66.95,
+          "cpuPercent": 136.17
+        },
+        {
+          "t": 31075,
+          "memMB": 62.84,
+          "cpuPercent": 79.26
+        }
+      ]
+    },
+    "compute": {
+      "summaryFile": "node-fastify-compute.summary.json",
+      "samples": [
+        {
+          "t": 2019,
+          "memMB": 63.78,
+          "cpuPercent": 111.33
+        },
+        {
+          "t": 3020,
+          "memMB": 63.81,
+          "cpuPercent": 109.54
+        },
+        {
+          "t": 4022,
+          "memMB": 63.5,
+          "cpuPercent": 109.95
+        },
+        {
+          "t": 6027,
+          "memMB": 63.97,
+          "cpuPercent": 108.19
+        },
+        {
+          "t": 6027,
+          "memMB": 63.97,
+          "cpuPercent": 108.19
+        },
+        {
+          "t": 7030,
+          "memMB": 64.15,
+          "cpuPercent": 108.69
+        },
+        {
+          "t": 9034,
+          "memMB": 64.42,
+          "cpuPercent": 108.22
+        },
+        {
+          "t": 9034,
+          "memMB": 64.42,
+          "cpuPercent": 108.22
+        },
+        {
+          "t": 10037,
+          "memMB": 64,
+          "cpuPercent": 108.54
+        },
+        {
+          "t": 11039,
+          "memMB": 64.37,
+          "cpuPercent": 108.18
+        },
+        {
+          "t": 12040,
+          "memMB": 63.49,
+          "cpuPercent": 108.16
+        },
+        {
+          "t": 13043,
+          "memMB": 64.04,
+          "cpuPercent": 108.74
+        },
+        {
+          "t": 14045,
+          "memMB": 64.22,
+          "cpuPercent": 108.18
+        },
+        {
+          "t": 15047,
+          "memMB": 63.81,
+          "cpuPercent": 108.35
+        },
+        {
+          "t": 16050,
+          "memMB": 63.82,
+          "cpuPercent": 108.64
+        },
+        {
+          "t": 17054,
+          "memMB": 64.36,
+          "cpuPercent": 108.94
+        },
+        {
+          "t": 18059,
+          "memMB": 64.31,
+          "cpuPercent": 109.77
+        },
+        {
+          "t": 19062,
+          "memMB": 63.61,
+          "cpuPercent": 108.27
+        },
+        {
+          "t": 20066,
+          "memMB": 64.17,
+          "cpuPercent": 108.3
+        },
+        {
+          "t": 21067,
+          "memMB": 63.55,
+          "cpuPercent": 109.03
+        },
+        {
+          "t": 22071,
+          "memMB": 64.55,
+          "cpuPercent": 108.63
+        },
+        {
+          "t": 23073,
+          "memMB": 63.82,
+          "cpuPercent": 108.33
+        },
+        {
+          "t": 24078,
+          "memMB": 63.73,
+          "cpuPercent": 108.27
+        },
+        {
+          "t": 25079,
+          "memMB": 63.96,
+          "cpuPercent": 108.65
+        },
+        {
+          "t": 26081,
+          "memMB": 63.93,
+          "cpuPercent": 109.14
+        },
+        {
+          "t": 27083,
+          "memMB": 64.41,
+          "cpuPercent": 110.38
+        },
+        {
+          "t": 28090,
+          "memMB": 64.39,
+          "cpuPercent": 108.79
+        },
+        {
+          "t": 29089,
+          "memMB": 63.84,
+          "cpuPercent": 108.49
+        },
+        {
+          "t": 30094,
+          "memMB": 64.49,
+          "cpuPercent": 108.76
+        },
+        {
+          "t": 31095,
+          "memMB": 64.31,
+          "cpuPercent": 68.05
+        }
+      ]
+    },
+    "render": {
+      "summaryFile": "node-fastify-render.summary.json",
+      "samples": [
+        {
+          "t": 2405,
+          "memMB": 63.71,
+          "cpuPercent": 105.68
+        },
+        {
+          "t": 3405,
+          "memMB": 64.26,
+          "cpuPercent": 106.47
+        },
+        {
+          "t": 4409,
+          "memMB": 63.66,
+          "cpuPercent": 106.02
+        },
+        {
+          "t": 5409,
+          "memMB": 63.64,
+          "cpuPercent": 106.38
+        },
+        {
+          "t": 6412,
+          "memMB": 63.97,
+          "cpuPercent": 106.55
+        },
+        {
+          "t": 7414,
+          "memMB": 64.53,
+          "cpuPercent": 105.98
+        },
+        {
+          "t": 8416,
+          "memMB": 64.23,
+          "cpuPercent": 106.31
+        },
+        {
+          "t": 9418,
+          "memMB": 62.95,
+          "cpuPercent": 106.78
+        },
+        {
+          "t": 10422,
+          "memMB": 62.57,
+          "cpuPercent": 106.02
+        },
+        {
+          "t": 11423,
+          "memMB": 64.71,
+          "cpuPercent": 106.36
+        },
+        {
+          "t": 12425,
+          "memMB": 63.41,
+          "cpuPercent": 106.02
+        },
+        {
+          "t": 13427,
+          "memMB": 63.84,
+          "cpuPercent": 106.44
+        },
+        {
+          "t": 14428,
+          "memMB": 63.76,
+          "cpuPercent": 106.6
+        },
+        {
+          "t": 15430,
+          "memMB": 63.34,
+          "cpuPercent": 106.26
+        },
+        {
+          "t": 16432,
+          "memMB": 63.84,
+          "cpuPercent": 106.01
+        },
+        {
+          "t": 17434,
+          "memMB": 64.15,
+          "cpuPercent": 106.28
+        },
+        {
+          "t": 18435,
+          "memMB": 64.19,
+          "cpuPercent": 105.87
+        },
+        {
+          "t": 19437,
+          "memMB": 62.95,
+          "cpuPercent": 106.41
+        },
+        {
+          "t": 20440,
+          "memMB": 63.02,
+          "cpuPercent": 106.39
+        },
+        {
+          "t": 21441,
+          "memMB": 64.41,
+          "cpuPercent": 105.55
+        },
+        {
+          "t": 22442,
+          "memMB": 64,
+          "cpuPercent": 105.97
+        },
+        {
+          "t": 23442,
+          "memMB": 64.03,
+          "cpuPercent": 106.08
+        },
+        {
+          "t": 24444,
+          "memMB": 64.05,
+          "cpuPercent": 107.15
+        },
+        {
+          "t": 25445,
+          "memMB": 64.16,
+          "cpuPercent": 105.62
+        },
+        {
+          "t": 26447,
+          "memMB": 64.82,
+          "cpuPercent": 105.49
+        },
+        {
+          "t": 27448,
+          "memMB": 63.65,
+          "cpuPercent": 106.08
+        },
+        {
+          "t": 28450,
+          "memMB": 64.02,
+          "cpuPercent": 105.79
+        },
+        {
+          "t": 29454,
+          "memMB": 63.01,
+          "cpuPercent": 106.87
+        },
+        {
+          "t": 30453,
+          "memMB": 61.66,
+          "cpuPercent": 75.25
+        },
+        {
+          "t": 31457,
+          "memMB": 63.39,
+          "cpuPercent": 105.15
+        }
+      ]
+    },
+    "stream": {
+      "summaryFile": "node-fastify-stream.summary.json",
+      "samples": [
+        {
+          "t": 2021,
+          "memMB": 63.19,
+          "cpuPercent": 103.43
+        },
+        {
+          "t": 3022,
+          "memMB": 62.82,
+          "cpuPercent": 103.64
+        },
+        {
+          "t": 4026,
+          "memMB": 62.7,
+          "cpuPercent": 103.1
+        },
+        {
+          "t": 5028,
+          "memMB": 62.76,
+          "cpuPercent": 103.64
+        },
+        {
+          "t": 6030,
+          "memMB": 63.31,
+          "cpuPercent": 103.8
+        },
+        {
+          "t": 7032,
+          "memMB": 63.23,
+          "cpuPercent": 103.6
+        },
+        {
+          "t": 8032,
+          "memMB": 63.18,
+          "cpuPercent": 103.36
+        },
+        {
+          "t": 9034,
+          "memMB": 62.99,
+          "cpuPercent": 102.54
+        },
+        {
+          "t": 10036,
+          "memMB": 62.6,
+          "cpuPercent": 103.74
+        },
+        {
+          "t": 11038,
+          "memMB": 63.55,
+          "cpuPercent": 102.96
+        },
+        {
+          "t": 12040,
+          "memMB": 62.8,
+          "cpuPercent": 102.8
+        },
+        {
+          "t": 13042,
+          "memMB": 63.02,
+          "cpuPercent": 102.79
+        },
+        {
+          "t": 14044,
+          "memMB": 63.71,
+          "cpuPercent": 102
+        },
+        {
+          "t": 15045,
+          "memMB": 62.49,
+          "cpuPercent": 103.09
+        },
+        {
+          "t": 16047,
+          "memMB": 63.02,
+          "cpuPercent": 103.18
+        },
+        {
+          "t": 17048,
+          "memMB": 62.96,
+          "cpuPercent": 103.22
+        },
+        {
+          "t": 18050,
+          "memMB": 62.77,
+          "cpuPercent": 102.31
+        },
+        {
+          "t": 19051,
+          "memMB": 62.67,
+          "cpuPercent": 102.18
+        },
+        {
+          "t": 20055,
+          "memMB": 63.01,
+          "cpuPercent": 103.16
+        },
+        {
+          "t": 21056,
+          "memMB": 63.52,
+          "cpuPercent": 102.95
+        },
+        {
+          "t": 22057,
+          "memMB": 63.59,
+          "cpuPercent": 103.26
+        },
+        {
+          "t": 23059,
+          "memMB": 63.43,
+          "cpuPercent": 103.06
+        },
+        {
+          "t": 24062,
+          "memMB": 62.88,
+          "cpuPercent": 102.26
+        },
+        {
+          "t": 25066,
+          "memMB": 63.4,
+          "cpuPercent": 103.26
+        },
+        {
+          "t": 26069,
+          "memMB": 62.89,
+          "cpuPercent": 102.44
+        },
+        {
+          "t": 27072,
+          "memMB": 63.36,
+          "cpuPercent": 103.33
+        },
+        {
+          "t": 28074,
+          "memMB": 63.24,
+          "cpuPercent": 102.86
+        },
+        {
+          "t": 29077,
+          "memMB": 63.08,
+          "cpuPercent": 101.73
+        },
+        {
+          "t": 30077,
+          "memMB": 62.86,
+          "cpuPercent": 102.42
+        },
+        {
+          "t": 31086,
+          "memMB": 62.53,
+          "cpuPercent": 24.89
+        }
+      ]
+    },
+    "fanout": {
+      "summaryFile": "node-fastify-fanout.summary.json",
+      "samples": [
+        {
+          "t": 2036,
+          "memMB": 62.35,
+          "cpuPercent": 33.02
+        },
+        {
+          "t": 3035,
+          "memMB": 62.35,
+          "cpuPercent": 33.35
+        },
+        {
+          "t": 4040,
+          "memMB": 62.12,
+          "cpuPercent": 33.21
+        },
+        {
+          "t": 6047,
+          "memMB": 62.34,
+          "cpuPercent": 32.17
+        },
+        {
+          "t": 6047,
+          "memMB": 62.34,
+          "cpuPercent": 32.17
+        },
+        {
+          "t": 7048,
+          "memMB": 62.29,
+          "cpuPercent": 33.6
+        },
+        {
+          "t": 8049,
+          "memMB": 62.34,
+          "cpuPercent": 31.05
+        },
+        {
+          "t": 9055,
+          "memMB": 62.2,
+          "cpuPercent": 31.96
+        },
+        {
+          "t": 10058,
+          "memMB": 62.14,
+          "cpuPercent": 30.49
+        },
+        {
+          "t": 11059,
+          "memMB": 62.29,
+          "cpuPercent": 32.9
+        },
+        {
+          "t": 12065,
+          "memMB": 62.25,
+          "cpuPercent": 34.25
+        },
+        {
+          "t": 13065,
+          "memMB": 62.39,
+          "cpuPercent": 32.82
+        },
+        {
+          "t": 14067,
+          "memMB": 62.14,
+          "cpuPercent": 32.1
+        },
+        {
+          "t": 15072,
+          "memMB": 62.48,
+          "cpuPercent": 33.59
+        },
+        {
+          "t": 16072,
+          "memMB": 62.48,
+          "cpuPercent": 31.74
+        },
+        {
+          "t": 17075,
+          "memMB": 62.36,
+          "cpuPercent": 30.81
+        },
+        {
+          "t": 18079,
+          "memMB": 62.26,
+          "cpuPercent": 30.22
+        },
+        {
+          "t": 19084,
+          "memMB": 62.17,
+          "cpuPercent": 33.56
+        },
+        {
+          "t": 20088,
+          "memMB": 62.27,
+          "cpuPercent": 30.43
+        },
+        {
+          "t": 21094,
+          "memMB": 62.4,
+          "cpuPercent": 31.13
+        },
+        {
+          "t": 22098,
+          "memMB": 62.5,
+          "cpuPercent": 32.79
+        },
+        {
+          "t": 23103,
+          "memMB": 62.27,
+          "cpuPercent": 32.09
+        },
+        {
+          "t": 24109,
+          "memMB": 62.3,
+          "cpuPercent": 29.89
+        },
+        {
+          "t": 25113,
+          "memMB": 62.31,
+          "cpuPercent": 33.5
+        },
+        {
+          "t": 26116,
+          "memMB": 62.54,
+          "cpuPercent": 32.16
+        },
+        {
+          "t": 27118,
+          "memMB": 62.15,
+          "cpuPercent": 36.08
+        },
+        {
+          "t": 28121,
+          "memMB": 62.19,
+          "cpuPercent": 29.4
+        },
+        {
+          "t": 29124,
+          "memMB": 62.36,
+          "cpuPercent": 34.45
+        },
+        {
+          "t": 30132,
+          "memMB": 62.53,
+          "cpuPercent": 29.87
+        }
+      ]
+    }
+  }
+}

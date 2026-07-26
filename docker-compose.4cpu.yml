@@ -1,0 +1,12 @@
+# 4-CPU override — see docker-compose.1cpu.yml for the rationale.
+# Run: COMPOSE_FILE="docker-compose.yml:docker-compose.4cpu.yml" pnpm bench
+services:
+  node-fastify:
+    cpus: 4
+  go-gin:
+    cpus: 4
+    environment: ["GOMAXPROCS=4"]
+  rust-axum:
+    cpus: 4
+  java-spring:
+    cpus: 4

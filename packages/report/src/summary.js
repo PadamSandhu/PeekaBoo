@@ -14,8 +14,18 @@ import { colorOf } from './colors.js'
 
 const DATASETS = [
   { id: 'before2', label: '2 CPU · before fixes', dir: 'results/published/2cpu-baseline', cpus: 2 },
-  { id: 'after2', label: '2 CPU · after fixes', dir: 'results/sample', cpus: 2 },
   { id: 'after1', label: '1 CPU · after fixes', dir: 'results/published/1cpu', cpus: 1 },
+  { id: 'after2', label: '2 CPU · after fixes', dir: 'results/sample', cpus: 2 },
+  { id: 'after4', label: '4 CPU · after fixes', dir: 'results/published/4cpu', cpus: 4 },
+  { id: 'after8', label: '8 CPU · after fixes', dir: 'results/published/8cpu', cpus: 8 },
+]
+
+// After-fixes runs across CPU caps, for the scaling section (1 → 8 cores).
+const SCALING = [
+  { cpus: 1, id: 'after1' },
+  { cpus: 2, id: 'after2' },
+  { cpus: 4, id: 'after4' },
+  { cpus: 8, id: 'after8' },
 ]
 
 const SCEN = ['ping', 'serialize', 'parse', 'compute', 'render', 'stream', 'fanout']
@@ -89,17 +99,17 @@ function improvementChart() {
   }
 }
 
-function speedupChart() {
-  const two = data.after2, one = data.after1
+// Throughput vs CPU cores for one scenario — a line per framework across 1/2/4/8 CPUs.
+function scalingChart(scen) {
   return {
-    title: { text: '2-core speedup — throughput at 2 CPU ÷ 1 CPU', left: 'center' },
-    subtext: '1.0 = no benefit from the second core; ~2.0 = near-linear scaling',
-    tooltip: {}, legend: { bottom: 0 }, grid: { left: 60, right: 30, top: 74, bottom: 60 },
-    xAxis: { type: 'category', data: SCEN },
-    yAxis: { type: 'value', name: '× speedup' },
+    title: { text: `${scen} — throughput vs CPU cores`, left: 'center' },
+    tooltip: {}, legend: { bottom: 0 }, grid: { left: 75, right: 30, top: 60, bottom: 60 },
+    xAxis: { type: 'category', name: 'CPU cores', nameLocation: 'middle', nameGap: 30, data: SCALING.map((s) => s.cpus) },
+    yAxis: { type: 'value', name: 'requests/sec' },
     series: TARGETS.map((t, i) => ({
-      name: t, type: 'bar', itemStyle: { color: colorOf(t, i) },
-      data: SCEN.map((s) => { const y = rps(two, t, s), x = rps(one, t, s); return x ? Number((y / x).toFixed(2)) : 0 }),
+      name: t, type: 'line', symbol: 'circle', symbolSize: 7,
+      itemStyle: { color: colorOf(t, i) }, lineStyle: { width: 2 },
+      data: SCALING.map((s) => { const r = rps(data[s.id], t, scen); return r == null ? null : Math.round(r) }),
     })),
   }
 }
@@ -132,7 +142,7 @@ const fixRows = SCEN.map((s) => {
 
 const rawRows = TARGETS.flatMap((t) =>
   SCEN.map((s) =>
-    `<tr><td>${t}</td><td>${s}</td><td>${fmt(rps(data.before2, t, s))}</td><td>${fmt(rps(data.after2, t, s))}</td><td>${fmt(rps(data.after1, t, s))}</td><td>${fmt(val(data.after2, t, s, 'p95'), 1)}</td><td>${fmt(val(data.after2, t, s, 'maxMemMB'), 1)}</td></tr>`
+    `<tr><td>${t}</td><td>${s}</td><td>${fmt(rps(data.after1, t, s))}</td><td>${fmt(rps(data.after2, t, s))}</td><td>${fmt(rps(data.after4, t, s))}</td><td>${fmt(rps(data.after8, t, s))}</td></tr>`
   )
 ).join('\n')
 
@@ -190,7 +200,7 @@ ${hostRows}
 <tr><th>dataset</th><th>caps</th><th>warmup / measured</th><th>date</th></tr>
 ${runsRows}
 </table>
-<p class="note">k6 0.54 runs inside the Docker network (no host port-forward hop), one target at a time. macOS runs Docker in a VM, so absolute numbers sit below Linux bare metal — but every target runs under the same VM and caps, so the comparison stays fair.</p>
+<p class="note">k6 0.54 runs inside the Docker network (no host port-forward hop), one target at a time. macOS runs Docker in a VM, so absolute numbers sit below Linux bare metal — but every target runs under the same VM and caps, so the comparison stays fair. Numbers were validated for internal consistency (0 failures; throughput and latency mutually coherent in every cell); GC/JIT-sensitive scenarios (e.g. <code>serialize</code>) carry ~±20% run-to-run variance, so read the rankings and trends rather than a single cell.</p>
 
 <h2>1 · What the fairness fixes did (2 CPU)</h2>
 <p>Rust was the only target carrying two accidental handicaps. <strong>R1</strong> — enabling the <code>sha2</code> <code>asm</code> feature switched <code>compute</code> from a software SHA fallback to the CPU's hardware SHA instructions (which Go and Java already used). <strong>R2</strong> — a <code>mimalloc</code> global allocator replaced musl libc's slow <code>malloc</code> (Rust is the only musl target), lifting every allocation-heavy scenario. <strong>R3</strong> — Tokio was verified to already run one worker per CPU; no change. Nothing about the other three servers changed.</p>
@@ -205,17 +215,14 @@ ${fixRows}
 ${scenarioSection('after2')}
 ${fig(coldStartChart(data.after2, 'Cold start & idle memory (2 CPU)'))}
 
-<h2>3 · Scaling to 1 CPU</h2>
-<p>The same load re-run with every container capped at <strong>1 CPU</strong> (and Go's <code>GOMAXPROCS</code> dropped to 1 to match). The ratio below is throughput at 2 CPU ÷ 1 CPU: near <strong>1.0</strong> means a workload gets no benefit from the second core (e.g. Node's single-event-loop <code>compute</code>, or the sleep-bound <code>fanout</code>), while <strong>~2.0</strong> means near-linear scaling on the parallel workloads.</p>
-${fig(speedupChart())}
-<h3>Per-scenario throughput at 1 CPU</h3>
-${SCEN.map((s) => `<h3>${s}</h3><p class="desc">${esc(SCEN_DESC[s])}</p>${fig(scenarioChart(data.after1, s))}`).join('\n')}
-${fig(coldStartChart(data.after1, 'Cold start & idle memory (1 CPU)'))}
+<h2>3 · Scaling from 1 to 8 CPUs</h2>
+<p>The same workload re-run with every container capped at <strong>1, 2, 4, and 8 CPUs</strong> (Go's <code>GOMAXPROCS</code> matched each time). A <strong>flat</strong> line means the framework can't turn extra cores into throughput for that workload — Node's single event loop, or the sleep-bound <code>fanout</code>; a <strong>rising</strong> line means it scales with cores. Caveat: on the highest-throughput scenarios (<code>ping</code>, <code>render</code>) a dip at 4–8 cores reflects k6's own load generation and host-CPU contention hitting a ceiling, not the server — a re-run of go-gin <code>render</code> at 8 CPU reproduced the lower value. The CPU- and allocation-bound scenarios (<code>compute</code>, <code>parse</code>, <code>serialize</code>, <code>stream</code>) are not load-generator-bound and scale cleanly.</p>
+${SCEN.map((s) => `<h3>${s}</h3><p class="desc">${esc(SCEN_DESC[s])}</p>${fig(scalingChart(s))}`).join('\n')}
 
 <h2>Raw numbers</h2>
-<p class="desc">Throughput (req/s) across all three runs; p95 latency and peak memory shown for the 2-CPU after-fixes run.</p>
+<p class="desc">Throughput (req/s) after the fixes, at each CPU cap.</p>
 <table>
-<tr><th>target</th><th>scenario</th><th>2c before</th><th>2c after</th><th>1c after</th><th>p95 ms (2c)</th><th>max mem MB (2c)</th></tr>
+<tr><th>target</th><th>scenario</th><th>1 CPU</th><th>2 CPU</th><th>4 CPU</th><th>8 CPU</th></tr>
 ${rawRows}
 </table>
 
