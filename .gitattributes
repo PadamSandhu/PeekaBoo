@@ -1,0 +1,7 @@
+results/summary.html linguist-generated=true
+results/sample/report/report.html linguist-generated=true
+results/* linguist-generated=true
+results/*/* linguist-generated=true
+results/*/*/* linguist-generated=true
+results/*/*/*/* linguist-generated=true
+results/*/*/*/*/* linguist-generated=true
