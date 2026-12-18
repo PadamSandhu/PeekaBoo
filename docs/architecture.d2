@@ -1,0 +1,51 @@
+direction: down
+
+bench: "@peekaboo/bench\nCLI Orchestrator"
+k6: "k6 Load Runner\n7 HTTP Scenarios"
+
+docker_net: "Isolated Docker Network (2 CPU / 512 MB)" {
+  label.near: bottom-center
+  style.stroke-dash: 4
+  style.font-size: 16
+  direction: right
+
+  fastify: "Fastify\n(Node.js)" {
+    style.stroke: "#22c55e"
+    style.stroke-width: 3
+  }
+  gin: "Gin\n(Go)" {
+    style.stroke: "#00add8"
+    style.stroke-width: 3
+  }
+  axum: "Axum\n(Rust)" {
+    style.stroke: "#f97316"
+    style.stroke-width: 3
+  }
+  spring: "Spring Boot\n(Java)" {
+    style.stroke: "#6db33f"
+    style.stroke-width: 3
+  }
+}
+
+artifacts: "JSON Artifacts & HTML Report\nresults/<run>/ & @peekaboo/report" {
+  shape: cylinder
+}
+dashboard: "@peekaboo/dashboard\nInteractive SPA"
+
+bench -> k6: "1 target at a time"
+k6 -> docker_net.fastify: ":3000" {
+  style.stroke: "#22c55e"
+}
+k6 -> docker_net.gin: ":3000" {
+  style.stroke: "#00add8"
+}
+k6 -> docker_net.axum: ":3000" {
+  style.stroke: "#f97316"
+}
+k6 -> docker_net.spring: ":3000" {
+  style.stroke: "#6db33f"
+}
+
+docker_net -> artifacts: "--summary-export\n& docker stats"
+bench -> artifacts: "/health\ncold-start"
+artifacts -> dashboard: "compare & export"

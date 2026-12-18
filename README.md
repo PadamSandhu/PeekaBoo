@@ -1,8 +1,16 @@
 # PeekaBoo
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25399113.svg)](https://doi.org/10.5281/zenodo.25399113)
+
 A fair, reproducible HTTP performance comparison of four popular server frameworks — **Fastify** (Node.js), **Gin** (Go), **Axum** (Rust), and **Spring Boot** (Java) — and a toolkit for running your own comparisons.
 
 Every server implements an identical API contract, runs inside an identical Docker resource envelope (2 CPUs, 512 MB), and is exercised by k6 running inside the same Docker network to eliminate host port-forward noise. The result is a set of latency, throughput, cold-start, and memory measurements that you can reproduce on your own hardware in under an hour.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/architecture-light.svg" />
+  <img alt="PeekaBoo isolated Docker benchmark and reporting architecture" src="./docs/architecture-light.svg" />
+</picture>
 
 ## Requirements
 
@@ -109,6 +117,8 @@ Open http://localhost:5173 in your browser. The dashboard automatically discover
 All charts support language toggles (click a framework chip to hide/show it) and a metric switcher to view Requests/sec, p50/p95/p99 latency, or memory. Every chart has an **Export PNG** button that downloads a 2× resolution image for reports or presentations.
 
 The dashboard runs entirely on your machine and requires only Node and pnpm — no Docker or additional build steps. You can browse historical runs without re-running benchmarks, and quickly compare results across configurations. Views are reflected in the URL, so a specific run/tab/metric is shareable, and the Compare delta table has an **Export CSV** button.
+
+![Interactive benchmark dashboard](docs/demo.gif)
 
 ### Live metrics with Grafana
 
