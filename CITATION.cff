@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "PeekaBoo: Reproducible Docker and k6 HTTP Framework Benchmark Suite"
+message: "If you use this benchmark harness or report data in papers or technical articles, please cite this repository."
+type: software
+authors:
+  - family-names: Sandhu
+    given-names: Padamjit
+    orcid: "https://orcid.org/0009-0007-1494-9638"
+repository-code: "https://github.com/PadamSandhu/PeekaBoo"
+url: "https://padamsandhu.github.io/PeekaBoo/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-18"
+keywords:
+  - benchmarking
+  - http-performance
+  - k6
+  - docker
+  - fastify
+  - gin
+  - axum
+  - spring-boot
